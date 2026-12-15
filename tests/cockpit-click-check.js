@@ -287,6 +287,64 @@ async function run(browser, base, w) {
   check(w, "a later chapter card does not hold: playback runs through it", h.playing && h.t > later.from + 2, { h, from: later.from });
   await q.close();
 
+  // Wall of Sound reach: both claim-based zones for every Wall of Sound show, true to scale up close, a fixed-size stand-in at country scale
+  const ROANOKE = "The Wall of Sound was used at this show, but no source documents how much of it was set up. The zones show the full system\u2019s claimed reach, not a measurement here. The reach claims are for open air. This was an indoor show.";
+  q = await fresh("?drive=1974-07-21");
+  const rinfo = () => q.evaluate(() => {
+    const g = window.__gdmap, m = g.map, it = g.reach.items(), L0 = g.layer, box = document.getElementById("reach");
+    const on = (x) => m.hasLayer(x);
+    return { z: m.getZoom(), n: it.length, insetHidden: box.hidden, insetShown: getComputedStyle(box).display !== "none",
+      pixel: it.filter((x) => on(x.pIn) && on(x.pOut)).length, tru: it.filter((x) => on(x.inn) && on(x.out)).length, labels: it.filter((x) => on(x.lIn) && on(x.lOut)).length,
+      radii: it.length ? [it[0].inn.getRadius(), it[0].out.getRadius()] : [], wIn: it.length ? it[0].inn.options.weight : 0, wOut: it.length ? it[0].out.options.weight : 0,
+      dashIn: it.length ? it[0].inn.options.dashArray : 0, dashOut: it.length ? it[0].out.options.dashArray : 0 };
+  });
+  await q.evaluate(() => document.getElementById("wosBtn").click()); await q.waitForTimeout(500);
+  let r1 = await rinfo();
+  const nWR = await q.evaluate(() => Object.keys(D.WR).length);
+  check(w, "the reach inset is shown (no longer a hidden placeholder)", !r1.insetHidden && r1.insetShown, r1);
+  check(w, "Wall of Sound era: every one of its 28 venues (37 shows) gets zones, as fixed-size rings at country scale", nWR === 37 && r1.n === 28 && r1.pixel === 28 && r1.tru === 0 && r1.labels === 0, { nWR, r1 });
+  const hb = await q.evaluate(() => D.V.findIndex((v) => v[0] === "Hollywood Bowl"));
+  await q.evaluate((v) => window.__gdmap.reach.see(v), hb); await q.waitForTimeout(400);
+  r1 = await rinfo();
+  check(w, "See the reach: street level, both zones at true scale (183 m and 805 m), labeled", r1.z >= 13 && r1.tru === 28 && r1.pixel === 0 && r1.labels === 28 && r1.radii[0] === 183 && r1.radii[1] === 805, r1);
+  check(w, "default line style: solid inner ring heavier than the dashed outer ring", !r1.dashIn && !!r1.dashOut && r1.wIn > r1.wOut, r1);
+  const zv = await q.evaluate((v) => { const m = window.__gdmap.map, c = m.latLngToContainerPoint([D.V[v][3], D.V[v][4]]), s = m.getSize(), it = window.__gdmap.reach.items().filter((x) => x.v === v)[0], b = it.out.getBounds(); return { center: Math.abs(c.x - s.x / 2) < 30 && Math.abs(c.y - s.y / 2) < 30, fits: m.getBounds().contains(b) }; }, hb);
+  check(w, "the whole half-mile zone fits in view, centered on the venue", zv.center && zv.fits, zv);
+  const lbl = await q.evaluate(() => [...document.querySelectorAll(".reach-lbl span")].map((e) => e.textContent).slice(0, 2).sort());
+  check(w, "zone labels name the figure and its source", lbl[0] === "To about 600 ft: the band\u2019s own 1974 claim" && lbl[1] === "To about half a mile: Owsley Stanley\u2019s 2006 recollection", lbl);
+  await q.evaluate(() => window.__gdmap.reach.setStyle("line")); r1 = await rinfo();
+  check(w, "line-only style keeps solid versus dashed at equal weight", !r1.dashIn && !!r1.dashOut && r1.wIn === r1.wOut, r1);
+  await q.evaluate(() => window.__gdmap.reach.setStyle("weight"));
+  await q.evaluate(() => { const y = document.getElementById("yFrom"); y.value = "1975"; y.dispatchEvent(new Event("change", { bubbles: true })); }); await q.waitForTimeout(400);
+  r1 = await rinfo();
+  check(w, "no zones when no Wall of Sound show is in the filters", r1.n === 0, r1);
+  await q.close();
+
+  q = await fresh("?drive=1974-07-21");
+  await q.evaluate(() => { const g = window.__gdmap, o = g.venues().filter((v) => D.V[v.v][0] === "Hollywood Bowl")[0]; o.m.fire("click"); }); await q.waitForTimeout(300);
+  h = await q.evaluate(() => { const pc = document.querySelector(".leaflet-popup-content"); pc.querySelectorAll("details").forEach((d) => { d.open = true; }); return { btn: !!pc.querySelector(".wos-note .reach-go[data-v]"), txt: pc.innerText }; });
+  check(w, "popup: the Wall of Sound note has a See the reach button and the date carries its reach wording", h.btn && h.txt.indexOf("The Wall of Sound was used at this show. The zones show the full system\u2019s claimed reach, not a measurement here.") >= 0 && h.txt.indexOf("indoor") < 0, h.txt.slice(0, 300));
+  await q.evaluate(() => document.querySelector(".leaflet-popup-content .reach-go").click()); await q.waitForTimeout(400);
+  r1 = await rinfo();
+  check(w, "popup button closes the popup and zooms to street level", r1.z >= 13 && !(await q.$(".leaflet-popup")), r1);
+  await q.close();
+
+  const cardTxt = async (d) => { q = await fresh("#" + d); await q.waitForTimeout(500); const t = await q.evaluate(() => { const s = document.querySelector("#showCard .sc-reach"); return s ? s.innerText : ""; }); return t; };
+  let ct = await cardTxt("1974-07-27");
+  check(w, "card: Roanoke carries the approved setup-not-documented wording with the indoor caveat", ct.indexOf(ROANOKE) >= 0, ct);
+  await q.evaluate(() => document.querySelector("#showCard .sc-reach .reach-go").click()); await q.waitForTimeout(400);
+  r1 = await rinfo();
+  check(w, "card button closes the card and shows the reach at street level", r1.z >= 13 && !(await q.evaluate(() => document.getElementById("showCard").classList.contains("open"))), r1);
+  await q.close();
+  ct = await cardTxt("1974-06-22"); await q.close();
+  check(w, "card: Miami 6/22 says no source independently confirms the Wall", ct.indexOf("No source independently confirms that the Wall of Sound was used at this show.") >= 0, ct);
+  ct = await cardTxt("1974-03-23"); await q.close();
+  check(w, "card: Cow Palace says partial or test setup", ct.indexOf("A partial or test setup of the Wall of Sound was used at this show.") >= 0, ct);
+  ct = await cardTxt("1974-08-06"); await q.close();
+  check(w, "card: an open-air show has no indoor caveat", ct.length > 0 && ct.indexOf("indoor") < 0, ct);
+  ct = await cardTxt("1977-05-08"); await q.close();
+  check(w, "card: a show outside the Wall of Sound era has no reach section", ct === "", ct);
+
   check(w, "no console errors", errs.length === 0, errs);
   await ctx.close();
 }

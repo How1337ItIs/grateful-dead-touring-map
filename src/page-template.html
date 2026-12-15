@@ -125,6 +125,16 @@ p{max-width:760px}
 .wos-tag{display:inline-block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--g2);color:#000;border:1px solid #000;padding:0 4px;margin-left:6px;white-space:nowrap}
 .wos-note{margin-top:6px;padding:6px 8px;border:1px solid #000;background:var(--g1)}
 .lg-landmarks{max-width:380px}
+.lg-reach{max-width:420px}
+.reach-keys{list-style:none;margin:6px 0 6px;padding:0;font-size:12px;color:var(--g5);display:grid;gap:5px}
+.reach-keys li{display:flex;align-items:flex-start;gap:8px;line-height:1.35}
+.reach-keys svg{flex:0 0 34px;display:block;width:34px;height:14px;margin-top:1px}
+.reach-lbl{pointer-events:none}
+.reach-lbl span{position:absolute;left:0;bottom:2px;transform:translateX(-50%);white-space:nowrap;font:700 11px/1.25 system-ui,sans-serif;color:#1d2f8f;background:rgba(255,250,240,.92);border:1px solid #2f4bd6;padding:1px 6px}
+.reach-lbl.out span{font-weight:600;border-style:dashed}
+.reach-txt{margin-top:6px;padding:6px 8px;border:1px solid #2f4bd6;background:#eef1fd}
+.reach-go{margin-top:6px}
+.sc-reach .sc-btn{margin-top:8px}
 .lm-sw{display:inline-flex;flex:none}
 .lm-sw svg,.lm-keys svg{display:block;width:20px;height:20px}
 .lm-keys{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12px;color:var(--g5)}
@@ -826,10 +836,9 @@ main a.ck-key:hover{background:#fff;color:var(--brown)}
 .reach-map{height:130px;margin:0 10px;border:2px solid var(--brown);background:#ead9b0}
 .reach-key{list-style:none;margin:6px 10px 0;padding:0}
 .reach-key li{display:flex;align-items:center;gap:6px;margin-top:3px;line-height:1.3}
-.reach-key i{flex:0 0 14px;height:14px;border-radius:50%;border:2px solid var(--brown)}
-.reach-key .z1{background:rgba(209,15,47,.6)}
-.reach-key .z2{background:rgba(243,182,31,.3);border-style:dotted}
-.reach-note{margin:6px 10px 8px;color:var(--g5);font-size:11px;line-height:1.35;font-style:italic}
+.reach-key svg{flex:0 0 30px;display:block;width:30px;height:12px}
+.reach-note{margin:6px 10px 4px;color:var(--g5);font-size:11px;line-height:1.35}
+.reach-body .reach-go{margin:2px 10px 8px;font-size:12px}
 details.fold.map-key>.legend{border:2px solid var(--brown);border-top:0}
 details.fold.show-table{margin-top:14px}
 details.fold.show-table>.fold-body{padding:12px 14px 16px}
@@ -1005,16 +1014,17 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
         <div class="ck-cap"><b>Map</b><span class="ck-sub">Every show in the filters; the bus marks the windshield&rsquo;s stop.</span><a class="ck-key" href="#map-key">Map key</a></div>
         <div class="ck-mapbox">
           <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
-          <aside class="reach" id="reach" aria-labelledby="reachTitle" hidden>
+          <aside class="reach" id="reach" aria-labelledby="reachTitle">
             <div class="reach-hd"><b id="reachTitle">Wall of Sound reach</b><button type="button" class="reach-x" id="reachX" aria-expanded="true" aria-controls="reachBody">Hide</button></div>
             <div class="reach-body" id="reachBody">
               <p class="reach-at" id="reachAt">First Wall of Sound show</p>
-              <div class="reach-map" id="reachMap" role="img" aria-label="Small map of the venue with two circles: a solid circle about 600 feet across from the stage and a dotted circle out to about half a mile"></div>
+              <div class="reach-map" id="reachMap" role="img" aria-label="Street map of the venue with two zones: a solid ring out to about 600 feet (183 m) and a dashed ring out to about half a mile (805 m)"></div>
               <ul class="reach-key">
-                <li><i class="z1" aria-hidden="true"></i>Clean sound to about 600 ft (the band, 1974)</li>
-                <li><i class="z2" aria-hidden="true"></i>Out to about half a mile (Owsley; lower confidence)</li>
+                <li><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="#2f4bd6" stroke-width="4"/></svg>To about 600 ft: the band&rsquo;s own 1974 claim</li>
+                <li><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="#2f4bd6" stroke-width="1.6" stroke-dasharray="5 4"/></svg>To about half a mile: Owsley Stanley, 2006</li>
               </ul>
-              <p class="reach-note">Placeholder: the reach treatment is still being designed. It follows the windshield to the latest Wall of Sound show.</p>
+              <p class="reach-note" id="reachNote"></p>
+              <button type="button" class="linklike reach-go" id="reachGo">See the reach on the map</button>
             </div>
           </aside>
         </div>
@@ -1025,7 +1035,7 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
   </div>
   <div class="wrap">
     <details class="fold map-key" id="map-key">
-      <summary>Map key: keyboardist eras, Wall of Sound era, landmarks and dot sizes</summary>
+      <summary>Map key: keyboardist eras, Wall of Sound era and reach, landmarks and dot sizes</summary>
     <div class="legend" id="legend">
       <div class="lg-eras">
         <span class="lg-title" id="lg-title">Keyboardist era <span class="muted">(click to filter)</span></span>
@@ -1042,6 +1052,14 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
         <div class="lg-items" id="lgLm" role="group" aria-labelledby="lgLmTitle"></div>
         <ul class="lm-keys" id="lmKeys" aria-label="Marker shapes"></ul>
         <details class="fold-inline lg-bandnote" id="lmNote"><summary>How the markers work</summary><span>Markers flag dates with a sourced label. Hover, focus (Tab) or tap one for its label; press Enter for the source. The Wall of Sound debut and last show are shown by the band-era strip, not a marker.</span></details>
+      </div>
+      <div class="lg-reach" id="lgReach">
+        <span class="lg-title" id="lgReachTitle">Wall of Sound reach <span class="muted">(all {{wos_n}} Wall of Sound shows)</span></span>
+        <ul class="reach-keys" aria-labelledby="lgReachTitle">
+          <li><svg viewBox="0 0 34 14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" stroke="#2f4bd6" stroke-width="4"/></svg><span>Solid ring: clean sound to about 600 feet (183 m), <a href="http://deadsources.blogspot.com/2012/12/1974-wall-of-sound-technical-specs.html" target="_blank" rel="noopener">the band&rsquo;s own 1974 claim</a> for one setup (Hollywood Bowl, July 1974)</span></li>
+          <li><svg viewBox="0 0 34 14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" stroke="#2f4bd6" stroke-width="1.6" stroke-dasharray="5 4"/></svg><span>Dashed ring: out to about half a mile (805 m), <a href="https://forum.lowcarber.org/showthread.php?page=7&amp;t=287013" target="_blank" rel="noopener">Owsley Stanley&rsquo;s 2006 recollection</a></span></li>
+        </ul>
+        <details class="fold-inline lg-bandnote" id="reachNoteKey"><summary>How to read the reach</summary><span>Both figures are claims for the full system in the open air; neither was measured. At country scale the rings around Wall of Sound venues are not to scale. Zoom in, or choose &ldquo;See the reach&rdquo; in a venue popup or show card, to see both zones at true scale over the street map. Every Wall of Sound show gets both zones; its popup and show card say how sure the sources are that the Wall was there.</span></details>
       </div>
       <div class="lg-size">
         <span class="lg-title" id="lgSizeTitle">Shows at the venue</span>
@@ -1482,6 +1500,90 @@ const D = __DATA__;
   var layer = L.layerGroup().addTo(map);
   var routeLayer = L.layerGroup().addTo(map);
   lmLayer = L.layerGroup().addTo(map);
+  L.control.scale({position:"bottomleft"}).addTo(map);
+
+  // ---------- Wall of Sound reach: both claim-based zones around the venue of every Wall of Sound show (wall-reach.csv).
+  // The zones are drawn in meters, so they are true to scale; at country scale fixed-size rings around the dots stand in.
+  // The edges carry trust in the distance figures; each show's wording carries trust that the Wall was there.
+  var WR = D.WR || {}, REACH_IN = 183, REACH_OUT = 805, REACH_TRUE_Z = 12, REACH_LABEL_Z = 13, REACH_COL = "#2f4bd6";
+  var REACH_STYLES = {
+    weight: {inner: {weight: 4, dashArray: null}, outer: {weight: 1.6, dashArray: "7 7"}},
+    line: {inner: {weight: 2.2, dashArray: null}, outer: {weight: 2.2, dashArray: "7 7"}}
+  };
+  var reachStyle = "weight", reachItems = [];
+  map.createPane("reach"); map.getPane("reach").style.zIndex = 350; map.getPane("reach").style.pointerEvents = "none";
+  var reachRenderer = L.svg({pane: "reach"}), reachLayer = L.layerGroup().addTo(map);
+  var REACH_LBL = ["To about 600 ft: the band\u2019s own 1974 claim", "To about half a mile: Owsley Stanley\u2019s 2006 recollection"];
+  var REACH_ZONES = "Solid ring: clean sound to about 600 feet (183 m), the band\u2019s own 1974 claim for one setup. Dashed ring: out to about half a mile (805 m), Owsley Stanley\u2019s 2006 recollection. Both are claims for the full system in the open air; neither was measured.";
+  function reachText(i){
+    var r = WR[i];
+    if (!r) return "";
+    var t = r[0] === 0 && r[1] === 2 ? "Sources place the Wall of Sound at this show, but the evidence is low confidence. The zones show the full system\u2019s claimed reach, not a measurement here." : [
+      "The Wall of Sound was used at this show. The zones show the full system\u2019s claimed reach, not a measurement here.",
+      "A partial or test setup of the Wall of Sound was used at this show. The zones show the full system\u2019s claimed reach, not this show\u2019s.",
+      "The Wall of Sound was used at this show, but no source documents how much of it was set up. The zones show the full system\u2019s claimed reach, not a measurement here.",
+      "No source independently confirms that the Wall of Sound was used at this show. The zones show the full system\u2019s claimed reach, not a measurement here."
+    ][r[0]];
+    return t + (r[2] ? "" : " The reach claims are for open air. This was an indoor show.");
+  }
+  function reachHtml(i){ return WR[i] ? '<div class="small reach-txt"><strong>Wall of Sound reach.</strong> ' + esc(reachText(i)) + "</div>" : ""; }
+  function northOf(ll, m){ return [ll[0] + m / 111320, ll[1]]; }
+  function reachZones(ll, target, rend, pane){
+    var o = {interactive: false, color: REACH_COL, fillColor: REACH_COL};
+    if (rend) o.renderer = rend;
+    if (pane) o.pane = pane;
+    var z = {out: L.circle(ll, L.extend({radius: REACH_OUT, fillOpacity: .08, opacity: .95}, o)), inn: L.circle(ll, L.extend({radius: REACH_IN, fillOpacity: .26, opacity: 1}, o))};
+    reachPaint(z);
+    if (target) { z.out.addTo(target); z.inn.addTo(target); }
+    return z;
+  }
+  function reachPaint(z){
+    var st = REACH_STYLES[reachStyle];
+    if (z.out) z.out.setStyle(st.outer); if (z.inn) z.inn.setStyle(st.inner);
+    if (z.pOut) z.pOut.setStyle(st.outer); if (z.pIn) z.pIn.setStyle(st.inner);
+  }
+  function drawReach(){
+    reachLayer.clearLayers(); reachItems = [];
+    var done = {};
+    venues.forEach(function(o){
+      if (done[o.v] || !o.list.some(function(i){ return WR[i]; })) return;
+      done[o.v] = 1;
+      var v = V[o.v], ll = [v[3], v[4]], it = reachZones(ll, null, reachRenderer, "reach");
+      it.v = o.v; it.o = o; it.ll = ll;
+      var po = {interactive: false, color: REACH_COL, fill: false, renderer: reachRenderer, pane: "reach"};
+      it.pIn = L.circleMarker(o.ll, L.extend({radius: o.r + 4}, po)); it.pOut = L.circleMarker(o.ll, L.extend({radius: o.r + 10}, po));
+      it.lIn = L.marker(northOf(ll, REACH_IN), {icon: L.divIcon({className: "reach-lbl", html: "<span>" + esc(REACH_LBL[0]) + "</span>", iconSize: null}), interactive: false, keyboard: false, pane: "reach"});
+      it.lOut = L.marker(northOf(ll, REACH_OUT), {icon: L.divIcon({className: "reach-lbl out", html: "<span>" + esc(REACH_LBL[1]) + "</span>", iconSize: null}), interactive: false, keyboard: false, pane: "reach"});
+      reachPaint(it);
+      reachItems.push(it);
+    });
+    reachZoom();
+  }
+  function reachZoom(){
+    var z = map.getZoom(), tru = z >= REACH_TRUE_Z, lab = z >= REACH_LABEL_Z;
+    reachItems.forEach(function(it){
+      [[it.out, tru], [it.inn, tru], [it.lOut, lab], [it.lIn, lab], [it.pOut, !tru], [it.pIn, !tru]].forEach(function(x){
+        if (x[1] && !reachLayer.hasLayer(x[0])) reachLayer.addLayer(x[0]);
+        else if (!x[1] && reachLayer.hasLayer(x[0])) reachLayer.removeLayer(x[0]);
+      });
+    });
+  }
+  map.on("zoomend", reachZoom);
+  function seeReach(vi){
+    var v = V[vi];
+    if (!v) return;
+    if (!reachItems.some(function(it){ return it.v === vi; })) { resetFilters(); render(); }
+    closeCard(false); map.closePopup(); pauseVan();
+    var el = $("map"), r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({block: "center", behavior: "auto"});
+    map.fitBounds(L.latLng(v[3], v[4]).toBounds(REACH_OUT * 2.3), {animate: false});
+    reachZoom();
+    el.focus({preventScroll: true});
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest(".reach-go[data-v]");
+    if (b) { ev.preventDefault(); seeReach(+b.getAttribute("data-v")); }
+  });
 
   var songId = null, songName = "";
   var dayCount = {}; S.forEach(function(s){ dayCount[s[0]] = (dayCount[s[0]] || 0) + 1; });
@@ -1805,6 +1907,7 @@ const D = __DATA__;
       o.m = m;
     });
     drawLandmarks();
+    drawReach();
   }
 
   function reposition(){
@@ -1814,6 +1917,7 @@ const D = __DATA__;
       if (o.m.isPopupOpen()) o.m.getPopup().setLatLng(o.ll);
     });
     lmPins.forEach(function(pn){ pn.m.setLatLng(pn.o.ll); });
+    reachItems.forEach(function(it){ it.pIn.setLatLng(it.o.ll); it.pOut.setLatLng(it.o.ll); });
   }
 
   function sourceNote(u){
@@ -1838,7 +1942,7 @@ const D = __DATA__;
     if (o.priv) h += '<div class="small" style="margin-top:4px"><strong>1966-06-12.</strong> Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</div>';
     var nw = 0, np = 0;
     o.list.forEach(function(i){ if (S[i][9] & 16) nw++; if (S[i][9] & 32) np++; });
-    if (nw) h += '<div class="small wos-note"><strong>Wall of Sound era.</strong> ' + (nw === o.n ? (o.n === 1 ? "This show" : "All " + o.n + " of the shows listed here") : nw + " of " + o.n + " shows here") + ' fell between ' + W[1] + ' and ' + W[2] + '. ' + WOS_CAVEAT + '</div>';
+    if (nw) h += '<div class="small wos-note"><strong>Wall of Sound era.</strong> ' + (nw === o.n ? (o.n === 1 ? "This show" : "All " + o.n + " of the shows listed here") : nw + " of " + o.n + " shows here") + ' fell between ' + W[1] + ' and ' + W[2] + '. ' + WOS_CAVEAT + (o.list.some(function(i){ return WR[i]; }) ? '<br><button type="button" class="linklike reach-go" data-v="' + o.v + '">See the Wall of Sound reach here at street level</button>' : "") + '</div>';
     if (np) h += '<div class="small wos-note"><strong>Wall of Sound prototype.</strong> A rudimentary form of the system was first used at this show (per Wikipedia). It is not counted in the era band.</div>';
     h += '<div class="small muted" style="margin-top:6px"><strong>' + esc(P[v[7]]) + '.</strong> ' + v[6].charAt(0).toUpperCase() + v[6].slice(1) + ' confidence.' + sourceNote(v[8]) + (o.shared ? ' Dot offset from the point it shares with other venues.' : '') + '</div>';
     var hasNotes = o.list.some(function(i){ return notesFor(i).length; });
@@ -1847,7 +1951,7 @@ const D = __DATA__;
     h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link, or choose View show details for the full card' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + (hasCrew ? '; dates marked <span class="note-tag" style="margin-left:0">Crew</span> show a crew member' : "") + (honTag ? '; dates marked <span class="note-tag" style="margin-left:0">' + esc(honTag) + "</span> carry a sourced note" : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording, or choose View show details">';
     o.list.forEach(function(i){
       var s = S[i];
-      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + crewTag(i) + vpTag(i) + '</summary>' + noteHtml(i) + crewHtml(i, true) + vpPopHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
+      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + crewTag(i) + vpTag(i) + '</summary>' + reachHtml(i) + noteHtml(i) + crewHtml(i, true) + vpPopHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
     });
     h += "</div>";
     return h + '</div>';
@@ -2140,6 +2244,7 @@ const D = __DATA__;
     var h = '<div class="sc-actions"><button type="button" class="sc-btn" id="scCopy">Copy link</button><span class="small" id="scCopied" role="status" aria-live="polite"></span></div>';
     h += posterAreaHtml(i);
     h += '<div class="sc-sec sc-era"><p>' + era + (f & 16 ? " &middot; Wall of Sound era" + (f & 256 ? " (unverified)" : "") : "") + (f & 32 ? " &middot; Wall of Sound prototype" : "") + "</p></div>";
+    if (WR[i]) h += '<div class="sc-sec sc-reach"><h3>Wall of Sound reach</h3><p>' + esc(reachText(i)) + '</p><p class="small muted">' + esc(REACH_ZONES) + ' Sources: <a href="http://deadsources.blogspot.com/2012/12/1974-wall-of-sound-technical-specs.html" target="_blank" rel="noopener">the band&rsquo;s 1974 report</a>, <a href="https://forum.lowcarber.org/showthread.php?page=7&amp;t=287013" target="_blank" rel="noopener">Owsley Stanley, 2006</a>.</p><button type="button" class="sc-btn reach-go" data-v="' + s[1] + '">See the reach on the map</button></div>';
     var lms = LM.filter(function(lm){ return lm[2].indexOf(i) >= 0 && LC[lm[1]][0] !== "sound_era"; });
     if (lms.length) h += '<div class="sc-sec"><h3>Landmark</h3>' + lms.map(function(lm){
       return "<p><b>" + esc(lm[0]) + '</b><br><span class="small muted">' + esc(lm[6]) + ". " + confText(lm[5]) + ". Source: " + srcLink(lm[3]) + (lm[4] ? ", " + srcLink(lm[4]) : "") + ".</span></p>";
@@ -2289,16 +2394,16 @@ const D = __DATA__;
     return {showFor: function(el){ for (var k = 0; k < panels.length; k++) if (panels[k].contains(el)) { select(k); return; } }};
   })();
 
-  // Wall of Sound reach inset on the map; it follows the tour clock. The slot stays hidden (and this does nothing) until the real
-  // reach layer replaces the placeholder zones: remove the hidden attribute on #reach to show it.
+  // Wall of Sound reach inset on the map: it follows the tour clock to the latest Wall of Sound show and shows both zones
+  // at street level, with that show's wording. Collapsed by default on phones.
+  var insetZones = null;
   (function reachInset(){
-    var box = $("reach"), mapEl = $("reachMap"), at = $("reachAt"), btn = $("reachX"), body = $("reachBody"), van = $("van");
-    if (!box || box.hidden || !mapEl) return;
-    var wall = [];
-    S.forEach(function(s, i){ if (s[9] & 16) wall.push(i); });
+    var box = $("reach"), mapEl = $("reachMap"), at = $("reachAt"), note = $("reachNote"), go = $("reachGo"), btn = $("reachX"), body = $("reachBody"), van = $("van");
+    if (!box || !mapEl) return;
+    var wall = Object.keys(WR).map(Number).sort(function(a, b){ return a - b; });
     if (!wall.length) { box.hidden = true; return; }
     var LBL = {first: "First Wall of Sound show", next: "Next Wall of Sound show", now: "This stop", latest: "Latest Wall of Sound show", last: "Last Wall of Sound show"};
-    var m = null, zones = [], cur = -1;
+    var m = null, dot = null, cur = -1;
     function pick(i){
       if (i < 0) return {i: wall[0], k: "first"};
       var best = -1;
@@ -2309,20 +2414,18 @@ const D = __DATA__;
     function draw(){
       var p = pick(cur), s = S[p.i], v = V[s[1]], ll = [v[3], v[4]];
       at.textContent = LBL[p.k] + ": " + s[0] + ", " + v[0];
+      note.textContent = reachText(p.i);
+      go.setAttribute("data-v", s[1]);
       if (body.hidden) return;
       if (!m) {
         m = L.map(mapEl, {zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, zoomSnap: 0.5});
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18}).addTo(m);
-        zones = [
-          L.circle(ll, {radius: 805, color: "#26170f", weight: 2, dashArray: "2 6", fillColor: "#f3b61f", fillOpacity: 0.16, interactive: false}),
-          L.circle(ll, {radius: 183, color: "#26170f", weight: 2.5, fillColor: "#d10f2f", fillOpacity: 0.55, interactive: false}),
-          L.circleMarker(ll, {radius: 4, color: "#fff", weight: 2, fillColor: "#26170f", fillOpacity: 1, interactive: false})
-        ];
-        zones.forEach(function(z){ z.addTo(m); });
+        insetZones = reachZones(ll, m);
+        dot = L.circleMarker(ll, {radius: 4, color: "#fff", weight: 2, fillColor: "#26170f", fillOpacity: 1, interactive: false}).addTo(m);
       }
       m.invalidateSize();
-      m.setView(ll, 13.5, {animate: false});
-      zones.forEach(function(z){ z.setLatLng(ll); });
+      m.fitBounds(L.latLng(ll).toBounds(REACH_OUT * 2.3), {animate: false});
+      insetZones.out.setLatLng(ll); insetZones.inn.setLatLng(ll); dot.setLatLng(ll);
     }
     function setOpen(on){
       body.hidden = !on;
@@ -2402,7 +2505,9 @@ const D = __DATA__;
   var hel = openFolds(location.hash.slice(1));
   if (hel) hel.scrollIntoView();
 /*__VAN_VIEW__*/
-  window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; }};
+  window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; },
+    reach: {items: function(){ return reachItems; }, see: seeReach, text: reachText, zones: [REACH_IN, REACH_OUT],
+      setStyle: function(k){ if (!REACH_STYLES[k]) return; reachStyle = k; reachItems.forEach(reachPaint); if (insetZones) reachPaint(insetZones); }}};
 })();
 </script>
 </body>

@@ -244,6 +244,21 @@ def main():
     van_cfg = json.load(open(os.path.join(DATA, "build", "config", "van-view.json"), encoding="utf-8"))
     van_cfg.pop("_note", None)
     van_cfg["wall_unverified"] = sorted(shows.set_index("show_id").loc[i, "date"] for i in wos_unverified)
+    # Wall of Sound reach (data/build/config/wall-reach.csv): one row per Wall-era show with its verification class,
+    # confidence and setting. Every era show gets both reach zones; the class only changes the show's wording.
+    wr = pd.read_csv(os.path.join(DATA, "build", "config", "wall-reach.csv"), keep_default_na=False)
+    wr_classes, wr_conf = ["full", "partial", "setup_not_documented", "unverified"], ["high", "medium", "low", ""]
+    if sorted(wr.show_id) != sorted(in_band.show_id) or wr.show_id.duplicated().any():
+        raise SystemExit("wall-reach.csv: needs exactly one row per Wall of Sound era show")
+    if not set(wr.wall_class) <= set(wr_classes) or not set(wr.confidence) <= set(wr_conf) or not set(wr.setting) <= {"open_air", "indoor"}:
+        raise SystemExit("wall-reach.csv: bad wall_class, confidence or setting")
+    wr_by = wr.set_index("show_id")
+    if sorted(wr_by.index[wr_by.wall_class == "unverified"]) != sorted(wos_unverified):
+        raise SystemExit("wall-reach.csv: unverified shows differ from wos-unverified.csv")
+    wr_dates = lambda k: sorted(shows.set_index("show_id").loc[list(wr_by.index[wr_by.wall_class == k]), "date"])
+    if wr_dates("partial") != sorted(van_cfg["wall_partial"]) or not set(van_cfg["wall_key"]) <= set(wr_dates("full")):
+        raise SystemExit("wall-reach.csv: partial or full shows disagree with van-view.json")
+    WR = {str(sidx[r.show_id]): [wr_classes.index(r.wall_class), wr_conf.index(r.confidence), 1 if r.setting == "open_air" else 0] for r in wr.itertuples()}
     van_cfg["hornsby_absences"] = sorted(pd.read_csv(os.path.join(DATA, "build", "config", "keyboardist-hornsby-absences.csv")).date)
     vp_cfg = pd.read_csv(os.path.join(DATA, "build", "config", "van-plates.csv"), keep_default_na=False, dtype=str)
     city_of = {r.venue_id: f"{r.city}, {r.state_abbr if isinstance(r.state_abbr, str) and r.state_abbr else r.country_name}" for r in venues.itertuples()}
@@ -293,7 +308,7 @@ def main():
             note_src[str(sidx[r.show_id])] = urls
     van_cfg["notes"], van_cfg["note_src"] = notes_by_i, note_src
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, AW=AW, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, CR=CR, VAN=van_cfg)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, AW=AW, WR=WR, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, CR=CR, VAN=van_cfg)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()

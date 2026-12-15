@@ -66,7 +66,9 @@ const checks = [
   ["opening beat is 2.0 s", out.seconds.open === 2],
   ["odometer about 792,700 estimated miles", Math.abs(out.odometerMiles - 792700) < 300],
   ["92 Hornsby bus shows, 102 in all", out.hornbyBus === 92 && out.hornbyStops === 102],
-  ["Port Chester to Edwardsville about 921 miles, weak estimate", out.portChesterToEdwardsville && out.portChesterToEdwardsville.miles === 921 && out.portChesterToEdwardsville.flag === "weak estimate"]
+  ["Port Chester to Edwardsville about 921 miles, weak estimate", out.portChesterToEdwardsville && out.portChesterToEdwardsville.miles === 921 && out.portChesterToEdwardsville.flag === "weak estimate"],
+  ["reach data (D.WR) covers exactly the 37 Wall of Sound chapter stops", (() => { const w = R.stops.filter((s) => s.chapters.indexOf("wall") >= 0); const k = Object.keys(D.WR || {}).map(Number); return w.length === 37 && k.length === 37 && w.every((s) => D.WR[s.i]); })()],
+  ["reach classes agree with the van config: partial, unverified and Roanoke setup-not-documented; 7 open-air shows", (() => { const W = D.WR; return R.stops.filter((s) => W[s.i]).every((s) => { const c = W[s.i][0]; return s.wallClass === "partial" ? c === 1 : s.wallClass === "unverified" ? c === 3 : c === 0 || c === 2; }) && Object.keys(W).filter((i) => W[i][0] === 2).map((i) => D.S[i][0]).join() === "1974-07-27" && Object.keys(W).filter((i) => W[i][2] === 1).length === 7; })()]
 ];
 let bad = 0;
 checks.forEach(([name, ok]) => { console.log((ok ? "ok   " : "FAIL ") + name); if (!ok) bad++; });
