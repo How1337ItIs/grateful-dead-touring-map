@@ -200,6 +200,55 @@ async function run(browser, base, w) {
   check(w, "with the van view off a hash change opens the card and does not touch the van", h.card === "1966-05-19" && !h.enabled && h.t === off0.t, { off0, h });
   await q.close();
 
+  // Reset button: map filters and the van view both go back to the start
+  q = await fresh("?drive=1977-05-08");
+  const rs = () => q.evaluate(() => {
+    const v = window.__vanView.state(), open = document.getElementById("vOpen"), nb = document.getElementById("vNb"), sg = document.getElementById("vSign");
+    return { t: v.t, playing: v.playing, enabled: v.enabled, openCard: !open.hidden, notebook: !nb.hidden, stub: !sg.hidden,
+      odo: document.getElementById("vOdo").getAttribute("aria-label"), card: document.getElementById("showCard").classList.contains("open"),
+      popup: !!document.querySelector(".leaflet-popup"), crew: document.getElementById("crewCard").open, hash: location.hash,
+      yFrom: document.getElementById("yFrom").value, yTo: document.getElementById("yTo").value, search: document.getElementById("q").value,
+      route: document.getElementById("route").checked, toggle: document.querySelector(".van-toggle-state").textContent };
+  });
+  await q.evaluate(() => { const m = document.getElementById("map"); scrollTo(0, m.getBoundingClientRect().top + scrollY - 60); });
+  await q.evaluate(() => window.__vanView.play());
+  await q.waitForTimeout(600);
+  await q.evaluate(() => { window.__vanView.goStop(1025); window.__gdmap.venues()[0].m.fire("click"); });
+  await q.waitForTimeout(300);
+  await q.evaluate(() => document.getElementById("vSign").click()); await q.waitForTimeout(500);
+  await q.evaluate(() => {
+    const y = document.getElementById("yFrom"); y.value = "1972"; y.dispatchEvent(new Event("change", { bubbles: true }));
+    const s = document.getElementById("q"); s.value = "Cornell"; s.dispatchEvent(new Event("input", { bubbles: true }));
+    const r = document.getElementById("route"); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await q.waitForTimeout(300);
+  const busy = await rs();
+  check(w, "before Reset: the van is mid-tour, a card is open and the filters are changed", !busy.openCard && busy.stub && busy.card && busy.t > 0 && busy.yFrom !== busy.yTo && busy.search === "Cornell" && busy.route, busy);
+  await q.evaluate(() => document.getElementById("reset").click()); await q.waitForTimeout(700);
+  const after = await rs();
+  check(w, "Reset returns the van to the Begin card, paused at the start, stub and notebook cleared", after.openCard && after.t === 0 && !after.playing && !after.notebook && !after.stub && /^0 estimated miles so far.*Show 0 of/.test(after.odo), after);
+  check(w, "Reset closes the popup and the show card and clears the hash", !after.popup && !after.card && !after.crew && after.hash === "", after);
+  check(w, "Reset still resets the map filters", after.yFrom === "1965" && after.yTo === "1995" && after.search === "" && !after.route, after);
+  check(w, "Reset leaves the Van view on", after.enabled && after.toggle === "On", after);
+  await q.evaluate(() => window.__vanView.goStop(1025)); await q.evaluate(() => document.querySelector(".pass-btn").click()); await q.waitForTimeout(300);
+  await q.evaluate(() => { document.getElementById("crewCard").close(); window.__vanView.goStop(1025); document.querySelector(".pass-btn").click(); });
+  await q.evaluate(() => document.getElementById("reset").click()); await q.waitForTimeout(500);
+  const cr2 = await rs();
+  check(w, "Reset closes an open crew card", !cr2.crew && cr2.openCard, cr2);
+  await q.evaluate(() => { window.__vanView.goStop(1025); window.__gdmap.venues()[0].m.fire("click"); }); await q.waitForTimeout(300);
+  const pp = await rs();
+  await q.evaluate(() => document.getElementById("reset").click()); await q.waitForTimeout(500);
+  const pa = await rs();
+  check(w, "Reset closes an open map popup", pp.popup && !pa.popup && pa.openCard && pa.t === 0, { pp, pa });
+  await q.evaluate(() => { window.__vanView.goStop(1025); window.__vanView.setOn(false); });
+  await q.evaluate(() => document.getElementById("reset").click()); await q.waitForTimeout(400);
+  const off = await rs();
+  check(w, "with the Van view off, Reset leaves it off", !off.enabled && off.toggle === "Off", off);
+  await q.evaluate(() => window.__vanView.setOn(true)); await q.waitForTimeout(400);
+  const back = await rs();
+  check(w, "turning it back on shows the opening state", back.openCard && back.t === 0 && !back.playing, back);
+  await q.close();
+
   check(w, "no console errors", errs.length === 0, errs);
   await ctx.close();
 }

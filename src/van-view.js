@@ -740,5 +740,10 @@
     pause(); seek(tl.arrive[pick]);
     return pick;
   }
-  window.__vanView = { engine: R, goStop: goStop, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
+  // Reset button: back to the opening state (Begin card, paused, clock at the start). Leaves the on/off setting alone.
+  function reset() {
+    pause(); t = 0;
+    if (enabled) { lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 }; sceneKey = ""; lastStopEv = -2; render2(); }
+  }
+  window.__vanView = { engine: R, goStop: goStop, reset: reset, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
 })();

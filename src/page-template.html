@@ -1934,7 +1934,15 @@ const D = __DATA__;
     o.m.fire("click");
   });
   function resetFilters(){ yFrom.value = D.y0; yTo.value = D.y1; on = K.map(function(){ return true; }); wosOn = false; lmOn = true; q.value = ""; route.checked = false; songId = null; songName = ""; songIn.value = ""; closeList(); }
-  $("reset").addEventListener("click", function(){ resetFilters(); render(); });
+  $("reset").addEventListener("click", function(){
+    var cd = $("crewCard"), crew = cd && cd.open;
+    if (crew) cd.close();
+    map.closePopup();
+    closeCard(false);
+    resetFilters(); render();
+    if (window.__vanView) window.__vanView.reset();
+    if (crew) $("reset").focus({preventScroll:true});
+  });
 
   // ---------- song filter: an ARIA combobox with autocomplete over song names
   var songIn = $("song"), songList = $("songList"), opts = [], act = -1;

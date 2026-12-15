@@ -2543,7 +2543,15 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Keith Go
     o.m.fire("click");
   });
   function resetFilters(){ yFrom.value = D.y0; yTo.value = D.y1; on = K.map(function(){ return true; }); wosOn = false; lmOn = true; q.value = ""; route.checked = false; songId = null; songName = ""; songIn.value = ""; closeList(); }
-  $("reset").addEventListener("click", function(){ resetFilters(); render(); });
+  $("reset").addEventListener("click", function(){
+    var cd = $("crewCard"), crew = cd && cd.open;
+    if (crew) cd.close();
+    map.closePopup();
+    closeCard(false);
+    resetFilters(); render();
+    if (window.__vanView) window.__vanView.reset();
+    if (crew) $("reset").focus({preventScroll:true});
+  });
 
   // ---------- song filter: an ARIA combobox with autocomplete over song names
   var songIn = $("song"), songList = $("songList"), opts = [], act = -1;
@@ -3855,7 +3863,12 @@ function placeholderPoster(show) {
     pause(); seek(tl.arrive[pick]);
     return pick;
   }
-  window.__vanView = { engine: R, goStop: goStop, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
+  // Reset button: back to the opening state (Begin card, paused, clock at the start). Leaves the on/off setting alone.
+  function reset() {
+    pause(); t = 0;
+    if (enabled) { lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 }; sceneKey = ""; lastStopEv = -2; render2(); }
+  }
+  window.__vanView = { engine: R, goStop: goStop, reset: reset, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
 })();
 
   window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; }};
