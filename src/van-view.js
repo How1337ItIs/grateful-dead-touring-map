@@ -7,7 +7,7 @@
   var R = VanEngine.build(D), stops = R.stops, CH = R.chapters, byId = {};
   CH.forEach(function (c) { byId[c.id] = c; });
   var STORE = "gd-van-view";
-  var CH_COL = { pigpen: "#0072B2", tc: "#56B4E9", keith: "#D55E00", brent: "#009E73", vince: "#E69F00", hornsby: "#F0E442", donna: "#CC79A7", mickey: "#9aa3a6", wall: "#5b7cff", e72: "#e5546b", egypt: "#c98a4b" };
+  var CH_COL = { pigpen: "#0072B2", tc: "#56B4E9", keith: "#D55E00", brent: "#009E73", vince: "#E69F00", hornsby: "#F0E442", donna: "#CC79A7", wall: "#5b7cff", e72: "#e5546b", egypt: "#c98a4b" };
   var CH_DARK = { pigpen: 1, wall: 1 };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function dlabel(d) { return MONTHS[+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10)) + ", " + d.slice(0, 4); }
@@ -511,7 +511,6 @@
     var parts = c.filter(function (id) { return byId[id].lane === "Keyboards" || byId[id].lane === "Vocals"; }).map(function (id) { return byId[id].chip; });
     var tab = parts.join(" + ");
     while (parts.length > 1 && !tabFits(tab)) { parts.pop(); tab = parts.join(" + "); }
-    if (c.indexOf("mickey") >= 0 && tabFits(tab + " + without Mickey")) tab += " + without Mickey";
     return tab;
   }
   function setNotebook(i) {

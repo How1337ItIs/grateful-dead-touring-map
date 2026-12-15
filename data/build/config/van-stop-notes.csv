@@ -687,7 +687,7 @@ show_id,note,source,status
 1971-01-22_0,About 400 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1971-01-24_0,One night in Seattle. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-02-18_0,First of 6 nights at this venue. Ned Lagin is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldb.com/musicians/206; gratefuldeadoftheday.com/guest/ned-lagin; spiritcats.com/nedbase.html)",ok
-1971-02-19_0,"Without Mickey Hart. The drummer steps away after February 18, 1971; the band plays on with one drummer.",src/van-engine.js CARD_TEXT; data/build/config/keyboardist-eras.csv,ok
+1971-02-19_0,Mickey Hart was away from the band at this time (February 1971 to October 1974).,data/build/config/drummer-away.csv; https://www.dead.net/show/february-18-1971,ok
 1971-02-20_0,Night 3 of 6 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-02-21_0,Night 4 of 6 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-02-23_0,Night 5 of 6 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok

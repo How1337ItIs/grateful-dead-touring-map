@@ -13,7 +13,7 @@
   var EGYPT_FROM = "1978-09-14", EGYPT_TO = "1978-09-16";
   var POSTCARD_TOTALS = { e72: 9.8, egypt: 5.0, hawaii: 3.0 };
 
-  // Chapters in lane order. `card` says whether the chapter gets its own 2.0 s card (10 of 11; see the build notes).
+  // Chapters in lane order. `card` says whether the chapter gets its own 2.0 s card (9 of 10; see the build notes).
   var CHAPTERS = [
     { id: "pigpen", name: "Pigpen", lane: "Keyboards", from: "1965-05-05", to: "1972-06-17", card: true, chip: "Pigpen" },
     { id: "tc", name: "Tom Constanten", lane: "Keyboards", from: "1968-11-25", to: "1970-01-31", card: true, chip: "Tom Constanten" },
@@ -22,17 +22,15 @@
     { id: "vince", name: "Vince", lane: "Keyboards", from: "1990-09-07", to: "1995-07-09", card: true, chip: "Vince" },
     { id: "hornsby", name: "With Bruce Hornsby", lane: "Keyboards", from: "1990-09-15", to: "1992-03-24", card: true, chip: "Hornsby", row2: true },
     { id: "donna", name: "Donna Jean Godchaux", lane: "Vocals", from: "1971-12-31", to: "1979-02-17", card: true, chip: "Donna Jean" },
-    { id: "mickey", name: "Without Mickey Hart", lane: "Drums", from: "1971-02-19", to: "1974-10-19", card: true, chip: "Without Mickey" },
     { id: "wall", name: "Wall of Sound", lane: "Sound", from: "1974-03-23", to: "1974-10-20", card: true, chip: "Wall of Sound" },
     { id: "e72", name: "Europe '72", lane: "Abroad", from: E72_FROM, to: E72_TO, card: true, chip: "Europe '72" },
     { id: "egypt", name: "Egypt '78", lane: "Abroad", from: EGYPT_FROM, to: EGYPT_TO, card: false, chip: "Egypt '78" }
   ];
-  var LANES = ["Keyboards", "Vocals", "Drums", "Sound", "Abroad"];
+  var LANES = ["Keyboards", "Vocals", "Sound", "Abroad"];
 
   var CARD_TEXT = {
     pigpen: "Pigpen. Ron \u201cPigpen\u201d McKernan, organ and vocals, from the first show with the band, Magoo\u2019s Pizza Parlor, May 5, 1965.",
     tc: "Tom Constanten joins on keyboards. First show as a full-time member, Athens, Ohio, November 25, 1968.",
-    mickey: "Without Mickey Hart. The drummer steps away after February 18, 1971; the band plays on with one drummer.",
     keith: "Keith Godchaux joins on keyboards. First show with the band, Northrop Auditorium, Minneapolis, October 19, 1971.",
     donna: "Donna Jean Godchaux joins on vocals. First show with the band, Winterland, December 31, 1971; full-time from March 25, 1972.",
     e72: "Europe \u201972. The band flies to Europe; the van waits in the shop at home.",

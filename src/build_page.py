@@ -190,6 +190,18 @@ def main():
         if len(r.note_text) > 200 or len(r.short_quote.split()) > 25:
             raise SystemExit(f"notes.csv {r.note_id}: note_text over 200 characters or short_quote over 25 words")
         NT.setdefault(str(sidx[r.show_id]), []).append([r.note_text, r.source_title, r.source_url, r.source_type, r.short_quote, r.confidence])
+    # Shows from a window when a band member was away (data/build/config/drummer-away.csv): a plain note in the popup and
+    # show card, with no band, filter, key or legend item. Kept apart from NT so the van does not treat these shows as
+    # noted stops (no extra pause, no "Noted show" line). The window must start and end on show dates.
+    AW = []
+    away = pd.read_csv(os.path.join(DATA, "build", "config", "drummer-away.csv"), keep_default_na=False)
+    for r in away.itertuples():
+        in_window = shows[(shows.date >= r.first_date) & (shows.date <= r.last_date)]
+        if in_window.empty or in_window.date.min() != r.first_date or in_window.date.max() != r.last_date:
+            raise SystemExit(f"drummer-away.csv {r.first_date} to {r.last_date}: first or last date is not a show date in shows-clean.csv")
+        if len(r.note_text) > 200 or r.confidence not in conf_ok or not r.source_url.startswith("http") or r.source_type not in {"band_archive", "reference_database", "fan_research"}:
+            raise SystemExit(f"drummer-away.csv {r.first_date}: note over 200 characters, bad confidence, source_url or source_type")
+        AW.append([r.first_date, r.last_date, r.note_text, r.source_title, r.source_url, r.source_type, r.confidence])
     ps_names = list(dict.fromkeys(list(plinks.source_name) + list(sublinks.source_name)))
     PL = {}
     for r in sublinks.itertuples():
@@ -281,7 +293,7 @@ def main():
             note_src[str(sidx[r.show_id])] = urls
     van_cfg["notes"], van_cfg["note_src"] = notes_by_i, note_src
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, CR=CR, VAN=van_cfg)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, AW=AW, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, CR=CR, VAN=van_cfg)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
@@ -335,7 +347,7 @@ def main():
         "wos_key": len(van_cfg["wall_key"]), "hornsby_abs": len(van_cfg["hornsby_absences"]),
         "venue_hand": n(pd.read_csv(os.path.join(DATA, "build", "geocoding", "config", "venue-overrides.csv")).venue_id.nunique()),
         "keith_only": int((pd.read_csv(os.path.join(DATA, "build", "config", "show-overrides.csv")).query("override_id == 'O03' and field == 'keyboardist'")).show_id.nunique()),
-        "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(),
+        "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(), "away_n": sum(len(shows[(shows.date >= r.first_date) & (shows.date <= r.last_date)]) for r in away.itertuples()),
         "img_poster": n(len(plinks)), "img_thumbs": n((plinks.thumb_url != "").sum()), "img_hosted": n(len(hosted)), "img_sublinks": n(len(sublinks)), "img_unlicensed": n((hosted.license == "").sum()), "img_licensed": n((hosted.license != "").sum()),
         "img_rec": n(sl_summ["shows_on_dates_with_recording"]),
         "vp_n": n(len(VP)), "vp_hosted": n(len(vp_hosted)), "vp_link": n(len(VP) - len(vp_hosted)), "vp_images": n(len({v[0] for v in vp_hosted})),
