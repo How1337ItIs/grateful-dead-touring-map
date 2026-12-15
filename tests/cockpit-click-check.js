@@ -47,10 +47,13 @@ async function run(browser, base, w) {
     const cur = +document.getElementById("vOpenCard").getAttribute("data-i"), curV = cur >= 0 ? D.S[cur][1] : -1;
     const g = window.__gdmap, m = g.map, r = document.getElementById("map").getBoundingClientRect(), c = document.getElementById("showCard");
     const cr = c.classList.contains("open") ? c.getBoundingClientRect() : null, mid = m.latLngToContainerPoint(m.getCenter());
+    const curVen = g.venues().filter((v) => v.v === curV)[0], curPt = curVen ? m.latLngToContainerPoint(curVen.ll) : null;
     const pts = g.venues().filter((v) => (!opt.other || v.v !== curV) && true).map((v) => { const q = m.latLngToContainerPoint(v.ll); return { x: r.left + q.x, y: r.top + q.y, q, d: q.distanceTo(mid) }; })
+      .filter((o) => !curPt || o.q.distanceTo(curPt) > 26)
       .filter((o) => o.q.x > 40 && o.q.y > 40 && o.q.x < r.width - 40 && o.q.y < r.height - 40 && o.y > 70 && o.y < innerHeight - 20 && !(cr && o.x > cr.left - 30 && o.y > cr.top - 30))
       .sort((a, b) => a.d - b.d);
-    return pts.slice(0, 6).map((o) => ({ x: o.x, y: o.y }));
+    const seen = {}, uniq = pts.filter((o) => { const k = Math.round(o.x / 8) + "," + Math.round(o.y / 8); return seen[k] ? false : (seen[k] = 1); });
+    return uniq.slice(0, 12).map((o) => ({ x: o.x, y: o.y }));
   }, opt);
   // the van marker can sit on top of the nearest dot, so fall through to the next ones until a popup opens
   const clickDot = async (opt) => {
@@ -87,7 +90,7 @@ async function run(browser, base, w) {
   check(w, "venue click picks the stop nearest the clock, the earliest from the start", nearest.got === nearest.exp && nearest.far === nearest.first && !nearest.playing, nearest);
   await p.evaluate(() => window.__vanView.seek(window.__vanView.state().t));
 
-  await toMap(); await clickDot();
+  await p.waitForTimeout(900); await toMap(); await clickDot();
   await p.locator(".leaflet-popup-content a.cardlink").first().click(); await p.waitForTimeout(500);
   const md = await st();
   check(w, "popup date link opens its card and keeps the popup", md.card && md.popup, md);
@@ -198,6 +201,19 @@ async function run(browser, base, w) {
   await q.evaluate(() => { location.hash = "#1966-05-19"; }); await q.waitForTimeout(600);
   h = await stOf(q);
   check(w, "with the van view off a hash change opens the card and does not touch the van", h.card === "1966-05-19" && !h.enabled && h.t === off0.t, { off0, h });
+  await q.close();
+
+  // Mickey Hart's away period (Feb 19, 1971 to Oct 19, 1974): a plain note in the show card and the venue popup, nothing else
+  const AWAY = "Mickey Hart was away from the band at this time (February 1971 to October 1974).";
+  q = await fresh("#1973-06-10"); await q.evaluate(() => { window.__vanView.setOn(true); window.__vanView.jumpDate("1973-06-10"); document.getElementById("map-section").scrollIntoView(); }); await q.waitForTimeout(700); h = await q.evaluate(() => ({ card: document.getElementById("showCard").innerText, tl: document.querySelector(".van-dash").innerText, van: document.getElementById("van").innerText }));
+  check(w, "away show: the card carries the plain note once", h.card.split("Mickey Hart was away from the band").length === 2 && h.card.indexOf("Mickey Hart was away from the band at this time (February 1971 to October 1974).") >= 0, h.card.slice(0, 200));
+  check(w, "away show: the tour clock and van have no Without Mickey bar, chip, Drums row or legend item", !/mickey/i.test(h.tl + h.van) && !/\bdrums\b/i.test(h.tl), h.tl.slice(0, 300));
+  const pop = await q.evaluate(() => { const g = window.__gdmap, o = g.venues().filter((v) => D.V[v.v][0] === "Robert F. Kennedy Stadium")[0]; o.m.fire("click"); const pc = document.querySelector(".leaflet-popup-content"); pc.querySelectorAll("details").forEach((d) => { d.open = true; }); return pc.innerText; });
+  check(w, "away show: the venue popup carries the note under its date", pop.indexOf("February 1971 to October 1974") >= 0, pop.slice(0, 200));
+  const edges = await q.evaluate(() => ["1971-02-18", "1971-02-19", "1974-10-19", "1974-10-20"].map((d) => { const i = D.S.findIndex((s) => s[0] === d); return { d, n: D.AW.some((a) => D.S[i][0] >= a[0] && D.S[i][0] <= a[1]) }; }));
+  check(w, "the note runs from the first show without him to the last, and not on the shows around it", JSON.stringify(edges.map((e) => e.n)) === "[false,true,true,false]", edges);
+  const away = await q.evaluate(() => ({ n: D.S.filter((s) => s[0] >= "1971-02-19" && s[0] <= "1974-10-19").length, noted: window.__vanView.engine.stops.filter((x) => x.date >= "1971-02-19" && x.date <= "1974-10-19" && x.noted).length, notesN: Object.keys(D.NT).length }));
+  check(w, "the away note does not make stops noted or key (no extra pauses; NT is untouched)", away.n === 274 && away.noted === 8 && away.notesN === 34, away);
   await q.close();
 
   check(w, "no console errors", errs.length === 0, errs);
