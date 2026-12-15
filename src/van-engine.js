@@ -13,9 +13,10 @@
   var EGYPT_FROM = "1978-09-14", EGYPT_TO = "1978-09-16";
   var POSTCARD_TOTALS = { e72: 9.8, egypt: 5.0, hawaii: 3.0 };
 
-  // Chapters in lane order. `card` says whether the chapter gets its own 2.0 s card (9 of 10; see the build notes).
+  // Chapters in lane order. `card` says whether the chapter gets its own 2.0 s card (8 of 10; see the build notes).
+  // Pigpen starts at the first stop, where the first-show card (FIRST_CARD) stands in for a chapter card.
   var CHAPTERS = [
-    { id: "pigpen", name: "Pigpen", lane: "Keyboards", from: "1965-05-05", to: "1972-06-17", card: true, chip: "Pigpen" },
+    { id: "pigpen", name: "Pigpen", lane: "Keyboards", from: "1965-05-05", to: "1972-06-17", card: false, chip: "Pigpen" },
     { id: "tc", name: "Tom Constanten", lane: "Keyboards", from: "1968-11-25", to: "1970-01-31", card: true, chip: "Tom Constanten" },
     { id: "keith", name: "Keith", lane: "Keyboards", from: "1971-10-19", to: "1979-02-17", card: true, chip: "Keith" },
     { id: "brent", name: "Brent", lane: "Keyboards", from: "1979-04-22", to: "1990-07-23", card: true, chip: "Brent" },
@@ -28,8 +29,8 @@
   ];
   var LANES = ["Keyboards", "Vocals", "Sound", "Abroad"];
 
+  var FIRST_CARD = { label: "The first show", text: "Magoo\u2019s Pizza Parlor, May 5, 1965: the Warlocks, who became the Grateful Dead, play their first show. Press Play to ride along." };
   var CARD_TEXT = {
-    pigpen: "Pigpen. Ron \u201cPigpen\u201d McKernan, organ and vocals, from the first show with the band, Magoo\u2019s Pizza Parlor, May 5, 1965.",
     tc: "Tom Constanten joins on keyboards. First show as a full-time member, Athens, Ohio, November 25, 1968.",
     keith: "Keith Godchaux joins on keyboards. First show with the band, Northrop Auditorium, Minneapolis, October 19, 1971.",
     donna: "Donna Jean Godchaux joins on vocals. First show with the band, Winterland, December 31, 1971; full-time from March 25, 1972.",
@@ -165,7 +166,8 @@
     list.forEach(function (i, li) {
       var st = stops[i];
       depart[i] = t;
-      if (cardAt[i]) push("card", PACE.card, i, { ch: cardAt[i] });
+      if (li === 0) push("card", PACE.card, i, { ch: cardAt[i] || [], first: true });
+      else if (cardAt[i]) push("card", PACE.card, i, { ch: cardAt[i] });
       if (boundaryAt[i]) base = cum;
       tripBase[i] = base;
       var d, cov = st.frame === "van" || st.frame === "hawaii" || st.frame === "e72" || st.frame === "egypt";
@@ -215,7 +217,7 @@
     var stops = makeStops(D);
     var all = stops.map(function (s) { return s.i; });
     var main = timeline(stops, all);
-    return { stops: stops, main: main, chapters: CHAPTERS, lanes: LANES, pace: PACE, cardText: CARD_TEXT };
+    return { stops: stops, main: main, chapters: CHAPTERS, lanes: LANES, pace: PACE, cardText: CARD_TEXT, firstCard: FIRST_CARD };
   }
 
   // time to index lookups
@@ -236,6 +238,6 @@
     return s;
   }
 
-  root.VanEngine = { build: build, eventIndexAt: eventIndexAt, stateAt: stateAt, hav: hav, CHAPTERS: CHAPTERS, LANES: LANES, PACE: PACE, CARD_TEXT: CARD_TEXT, dayNum: dayNum, regionOf: regionOf, seasonOf: seasonOf };
+  root.VanEngine = { build: build, eventIndexAt: eventIndexAt, stateAt: stateAt, hav: hav, CHAPTERS: CHAPTERS, LANES: LANES, PACE: PACE, CARD_TEXT: CARD_TEXT, FIRST_CARD: FIRST_CARD, dayNum: dayNum, regionOf: regionOf, seasonOf: seasonOf };
   if (typeof module !== "undefined" && module.exports) module.exports = root.VanEngine;
 })(typeof window !== "undefined" ? window : globalThis);

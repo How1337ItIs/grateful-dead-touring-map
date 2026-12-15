@@ -265,6 +265,28 @@ async function run(browser, base, w) {
   check(w, "the away note does not make stops noted or key (no extra pauses; NT is untouched)", away.n === 274 && away.noted === 8 && away.notesN === 34, away);
   await q.close();
 
+  // First-show card at stop 1: its own wording, held while playing until Play or Next; later chapter cards unchanged
+  const pop1 = (pg) => pg.evaluate(() => { const v = window.__vanView.state(), i = +document.getElementById("vOpenCard").getAttribute("data-i"); return { on: !document.getElementById("vPop").hidden, k: document.getElementById("vPopK").textContent, txt: document.getElementById("vPopT").textContent, playing: v.playing, t: +v.t.toFixed(2), stop: i >= 0 ? D.S[i][0] : null }; });
+  const FIRST = "Magoo\u2019s Pizza Parlor, May 5, 1965: the Warlocks, who became the Grateful Dead, play their first show. Press Play to ride along.";
+  q = await fresh(""); await q.evaluate(() => { window.__vanView.setOn(true); document.getElementById("vShield").scrollIntoView(); }); await q.waitForTimeout(300);
+  await q.evaluate(() => document.getElementById("vBegin").click()); await q.waitForTimeout(5200);
+  h = await pop1(q);
+  check(w, "Begin plays the opening, then the first-show card holds (paused) past its 2.0 s slot", h.on && h.k === "The first show" && h.txt === FIRST && !h.playing && Math.abs(h.t - 2) < 0.05, h);
+  await q.evaluate(() => document.getElementById("vPlay").click()); await q.waitForTimeout(600);
+  const hp = await pop1(q);
+  check(w, "Play moves on from the first-show card and keeps playing", !hp.on && hp.playing && hp.t > 4, hp);
+  await q.close();
+  q = await fresh(""); await q.evaluate(() => { window.__vanView.setOn(true); document.getElementById("vBegin").click(); }); await q.waitForTimeout(4600);
+  await q.evaluate(() => document.getElementById("vNext").click()); await q.waitForTimeout(400);
+  h = await pop1(q);
+  check(w, "Next from the first-show card goes to the first stop, paused", !h.on && h.stop === "1965-05-05" && !h.playing, h);
+  const later = await q.evaluate(() => { const vv = window.__vanView, c = vv.engine.main.ev.filter((e) => e.k === "card" && e.ch.indexOf("keith") >= 0)[0]; vv.seek(c.t + 0.1); return { k: document.getElementById("vPopK").textContent, txt: document.getElementById("vPopT").textContent, from: c.t }; });
+  check(w, "later chapter cards keep their label and wording", later.k === "New chapter" && /^Keith Godchaux joins on keyboards/.test(later.txt), later);
+  await q.evaluate((c) => { window.__vanView.seek(c - 0.2); window.__vanView.play(); }, later.from); await q.waitForTimeout(2800);
+  h = await pop1(q);
+  check(w, "a later chapter card does not hold: playback runs through it", h.playing && h.t > later.from + 2, { h, from: later.from });
+  await q.close();
+
   check(w, "no console errors", errs.length === 0, errs);
   await ctx.close();
 }

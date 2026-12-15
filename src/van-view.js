@@ -144,7 +144,7 @@
           '<div class="van-post" id="vPost" hidden></div>' +
           '<div class="trainwin" id="vTrain" hidden></div>' +
           '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p></div></div>' +
-          '<div class="van-open" id="vOpen"><img src="assets/van/opening-scene-calico-mail-desk.webp" alt="Calico, ticket office staff from 1983 to 2008, at the mail desk opening the envelopes fans mailed in, holding one that reads Get on the bus" width="992" height="550" decoding="async">' +
+          '<div class="van-open" id="vOpen"><img src="assets/van/opening-scene-calico-mail-desk-v2.webp" alt="Calico, ticket office staff from 1983 to 2008, at the mail desk opening the envelopes fans mailed in, holding one that reads Get on the bus" width="992" height="550" decoding="async">' +
             '<div class="ob"><h3>Get on the bus</h3><div class="bt"><button type="button" class="go" id="vBegin">Begin</button><button type="button" class="skip" id="vSkip">Skip the opening</button></div></div></div>' +
         '</div>' +
         '<div class="van-onglass">' +
@@ -537,8 +537,8 @@
     els.vPop.hidden = !popOn;
     if (popOn) {
       var cardIds = e.ch;
-      els.vPopK.textContent = cardIds.length > 1 ? "New chapters" : "New chapter";
-      els.vPopT.textContent = cardIds.map(function (c) { return R.cardText[c]; }).join(" ");
+      els.vPopK.textContent = e.first ? R.firstCard.label : cardIds.length > 1 ? "New chapters" : "New chapter";
+      els.vPopT.textContent = e.first ? R.firstCard.text : cardIds.map(function (c) { return R.cardText[c]; }).join(" ");
     }
     var cur = st;
     var kind = e.k;
@@ -607,9 +607,13 @@
   function statusStop(i) { /* the bus icon's aria-label carries the live position; no extra announcements while playing */ }
 
   // ---------- playback
+  // The first-show card holds while playing until Play or Next is pressed; its 2.0 s slot in the timeline is unchanged.
+  var firstEv = tl.ev.filter(function (e) { return e.k === "card" && e.first; })[0];
+  function inFirstCard(tm) { return !!firstEv && tm >= firstEv.t && tm < firstEv.t + firstEv.d; }
   function play() {
     if (isRed()) return;
     if (t >= tl.total - 0.01) t = 0;
+    if (inFirstCard(t)) t = firstEv.t + firstEv.d;
     playing = true; els.vPlay.textContent = "Pause"; els.vPlay.setAttribute("aria-label", "Pause"); els.vPlay.setAttribute("aria-pressed", "true");
     lastTs = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
@@ -621,7 +625,9 @@
   function tick(ts) {
     if (!playing) return;
     var dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.1) : 0; lastTs = ts;
+    var was = t;
     t = Math.min(t + dt, tl.total);
+    if (firstEv && was < firstEv.t && t >= firstEv.t) { t = firstEv.t + 0.0001; render2(); pause(); return; }
     render2();
     if (t >= tl.total) { pause(); return; }
     raf = requestAnimationFrame(tick);
