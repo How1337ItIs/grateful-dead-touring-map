@@ -62,6 +62,20 @@
 .van-pop .card{max-width:620px;background:#f4ecd8;color:#241a10;border:3px solid #241a10;padding:16px 22px;box-shadow:6px 6px 0 rgba(0,0,0,.5)}
 .van-pop .card b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7d2a22;margin-bottom:4px}
 .van-pop .card p{margin:0;font-size:clamp(15px,2vw,19px);line-height:1.4}
+.van .van-pop .van-pop-play{display:block;margin:14px auto 2px;min-width:160px;min-height:52px;padding:10px 28px;font-size:22px;font-weight:800;letter-spacing:.04em;background:#f3b61f;color:#1a1208;border:3px solid #241a10;box-shadow:4px 4px 0 #241a10;cursor:pointer}
+.van .van-pop .van-pop-play[hidden]{display:none}
+.van .van-pop .van-pop-play:hover{background:#ffc93a}
+.van .van-pop .van-pop-play:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+@media (max-width:760px){
+  .van-pop.first{padding:6px}
+  .van-pop.first .card{padding:6px 12px 8px;border-width:2px;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+  .van-pop.first .card b{font-size:10px;margin-bottom:1px}
+  .van-pop.first .card p{font-size:13px;line-height:1.3}
+  .van .van-pop .van-pop-play{margin-top:7px;min-height:46px;min-width:150px;padding:6px 22px;font-size:19px;border-width:2px;box-shadow:3px 3px 0 #241a10}
+}
+.van .van-pop .van-pop-play:disabled{opacity:.55;cursor:not-allowed}
+.van .van-pop .van-pop-play::before{content:"\25B6\FE0E\00a0"}
+.van .van-pop .van-pop-play[aria-pressed="true"]::before{content:"\275A\275A\00a0"}
 .van-post{position:absolute;z-index:5;inset:0;pointer-events:none}
 .van-post[hidden]{display:none}
 .trainwin{position:absolute;inset:0;z-index:5;overflow:hidden;background:#1a1612}

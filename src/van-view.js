@@ -143,7 +143,7 @@
           gaugeSvg() +
           '<div class="van-post" id="vPost" hidden></div>' +
           '<div class="trainwin" id="vTrain" hidden></div>' +
-          '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p></div></div>' +
+          '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p><button type="button" class="vbtn van-pop-play" id="vPopPlay" aria-label="Play" hidden>Play</button></div></div>' +
           '<div class="van-open" id="vOpen"><img src="assets/van/opening-scene-calico-mail-desk-v2.webp" alt="Calico, ticket office staff from 1983 to 2008, at the mail desk opening the envelopes fans mailed in, holding one that reads Get on the bus" width="992" height="550" decoding="async">' +
             '<div class="ob"><h3>Get on the bus</h3><div class="bt"><button type="button" class="go" id="vBegin">Begin</button><button type="button" class="skip" id="vSkip">Skip the opening</button></div></div></div>' +
         '</div>' +
@@ -172,8 +172,9 @@
       '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
       '<p class="van-credit">Van view art: the cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs. The venue and city window scenes are AI-generated paintings made from period photographs; the postcards and the train-window views are AI-generated paintings made from photographs of the places, mostly later ones (references below). The regional scenes do not show real places. Notebook handwriting: <a href="https://github.com/googlefonts/caveat">Caveat</a> (SIL Open Font License), bundled with the page.</p>' +
         plateRefsHtml();
-    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vNb", "vNbArt", "vNbTxt", "vOdo", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
+    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vNb", "vNbArt", "vNbTxt", "vOdo", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vPopPlay", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
+    els.vPopPlay.addEventListener("click", function () { playing ? pause() : play(); });
     els.vPrev.addEventListener("click", function () { pause(); step(-1); });
     els.vNext.addEventListener("click", function () { pause(); step(1); });
     els.vBegin.addEventListener("click", function () { if (isRed()) { seek(R.pace.open); } else play(); });
@@ -539,6 +540,8 @@
       var cardIds = e.ch;
       els.vPopK.textContent = e.first ? R.firstCard.label : cardIds.length > 1 ? "New chapters" : "New chapter";
       els.vPopT.textContent = e.first ? R.firstCard.text : cardIds.map(function (c) { return R.cardText[c]; }).join(" ");
+      els.vPopPlay.hidden = !e.first;
+      els.vPop.classList.toggle("first", !!e.first);
     }
     var cur = st;
     var kind = e.k;
@@ -599,7 +602,7 @@
     els.vTotalTxt.textContent = "Tour time " + fmtTime(t) + " of " + fmtTime(tl.total);
     placeHead();
     els.vPrev.disabled = t <= 0.001; els.vNext.disabled = t >= tl.total - 0.001;
-    var rm = isRed(); els.vPlay.disabled = rm; els.vPlay.title = rm ? "Motion is reduced on this device: step with Previous and Next" : "";
+    var rm = isRed(); els.vPlay.disabled = rm; els.vPopPlay.disabled = rm; els.vPlay.title = rm ? "Motion is reduced on this device: step with Previous and Next" : "";
     host.classList.toggle("reduced", rm);
   }
   function fmtTime(s) { var m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ":" + (r < 10 ? "0" : "") + r; }
@@ -614,13 +617,13 @@
     if (isRed()) return;
     if (t >= tl.total - 0.01) t = 0;
     if (inFirstCard(t)) t = firstEv.t + firstEv.d;
-    playing = true; els.vPlay.textContent = "Pause"; els.vPlay.setAttribute("aria-label", "Pause"); els.vPlay.setAttribute("aria-pressed", "true");
+    playing = true; [els.vPlay, els.vPopPlay].forEach(function (b) { b.textContent = "Pause"; b.setAttribute("aria-label", "Pause"); b.setAttribute("aria-pressed", "true"); });
     lastTs = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
   function pause() {
     playing = false; cancelAnimationFrame(raf);
     if (built && odoLast.m % 1) { odoLast.m = Math.floor(odoLast.m); rollDrums("vOd_m", 6, odoLast.m, false, 18); }
-    if (els.vPlay) { els.vPlay.textContent = "Play"; els.vPlay.setAttribute("aria-label", "Play"); els.vPlay.setAttribute("aria-pressed", "false"); }
+    if (els.vPlay) [els.vPlay, els.vPopPlay].forEach(function (b) { b.textContent = "Play"; b.setAttribute("aria-label", "Play"); b.setAttribute("aria-pressed", "false"); });
   }
   function tick(ts) {
     if (!playing) return;
