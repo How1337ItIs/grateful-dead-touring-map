@@ -1,0 +1,153 @@
+/* ===== Option C: On the road (letterpress and road atlas) =====
+   The tour as logistics: wood-type arena show posters printed in black and red on newsprint, with the glovebox
+   road atlas and green highway signs for navigation and numbers. Ink slightly off register, no drop shadows. */
+@font-face{font-family:"Mk Wood";font-display:swap;src:url(assets/fonts/mockups/alfa-slab-one.woff2) format("woff2")}
+@font-face{font-family:"Mk Road";font-weight:100 900;font-display:swap;src:url(assets/fonts/mockups/overpass.woff2) format("woff2")}
+
+:root{
+  --news:#efe7d4;--news-d:#e2d6b8;--inkc:#1c1b19;--lred:#c62a1f;--hwy:#2d6a47;--asphalt:#232427;--line:#e9b52c;
+  --red:var(--lred);--blue:var(--hwy);--gold:var(--line);--brown:var(--inkc);--card:#f6f0e1;--cream:var(--news);--cream2:var(--news-d);
+  --g1:#e9e0ca;--g2:#d6caac;--g3:#a99d82;--g4:#655d4d;--g5:#433d33;
+  --poster:"Mk Wood","Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;
+  --road:"Mk Road",Overpass,"Highway Gothic","Arial Narrow",Arial,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --worn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .94 0 0 0 0 .91 0 0 0 0 .83 0 0 0 18 -13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  --centerline:repeating-linear-gradient(90deg,var(--line) 0 34px,transparent 34px 58px);
+}
+body{background:var(--news) var(--grain);color:var(--inkc);font-family:var(--road);font-size:17px;line-height:1.6}
+a{color:var(--inkc);text-decoration-color:var(--lred);text-decoration-thickness:2px}
+main a:not(.btn):hover{color:var(--lred)}
+::selection{background:var(--line);color:var(--inkc)}
+:focus-visible{outline:3px solid var(--hwy)}
+
+h1,h2,.sc-head h2,.passes h3{font-family:var(--poster);font-weight:400;letter-spacing:.005em}
+#top h1{font-size:clamp(30px,3.8vw,48px);line-height:1.08;color:var(--inkc);text-shadow:2px 2px 0 rgba(198,42,31,.55)}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12;color:var(--inkc)}
+.mock-c h2{text-shadow:1.5px 1.5px 0 rgba(198,42,31,.5)}
+h3{font-weight:800}
+
+/* banner: a wood-type show poster between brass rules */
+.banner.lp{background:var(--news) var(--grain);color:var(--inkc);padding:26px 0 22px;border:0}
+.banner.lp::after{display:none}
+.banner.lp .wrap{display:block}
+.banner.lp p{max-width:none}
+.lp-poster{text-align:center;padding:22px 0 20px;border-top:7px solid var(--inkc);border-bottom:7px solid var(--inkc);
+  background:linear-gradient(var(--inkc),var(--inkc)) left 0 top 5px/100% 2px no-repeat,linear-gradient(var(--inkc),var(--inkc)) left 0 bottom 5px/100% 2px no-repeat}
+.lp-top{margin:0 0 8px;font:800 15px/1.2 var(--road);letter-spacing:.32em;text-transform:uppercase;color:var(--lred)}
+.lp-top span{letter-spacing:0;margin:0 .35em}
+.lp-wm{margin:0;font:400 clamp(38px,6.7vw,98px)/.95 var(--poster);text-transform:uppercase;letter-spacing:.01em;
+  color:transparent;background:var(--worn),var(--inkc);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(3px 2px 0 rgba(198,42,31,.85))}
+.lp-row{display:flex;align-items:center;gap:18px;margin:10px auto 0;max-width:760px}
+.lp-rule{flex:1;height:10px;border-top:3px solid var(--inkc);border-bottom:3px solid var(--inkc)}
+.lp-sub{margin:0;font:400 clamp(24px,3.6vw,46px)/1 var(--poster);text-transform:uppercase;letter-spacing:.06em;color:var(--lred)}
+.banner.lp p.tag{margin:12px 0 0;padding:0;font:700 15px/1.3 var(--road);letter-spacing:.2em;text-transform:uppercase;color:var(--inkc)}
+
+/* nav: a green guide sign */
+.nav{background:var(--hwy);border:0;margin:0;padding:6px 0}
+.nav .wrap{border:2px solid #fff;border-radius:8px;max-width:calc(var(--max) - 48px);padding:7px 18px;gap:4px 28px}
+.nav a{color:#fff;font:700 16px/1.3 var(--road);letter-spacing:.01em;text-transform:none}
+.nav a:hover{border-bottom-color:var(--line)}
+
+/* section breaks: a road with a dashed center line */
+section{border-top:0;padding:62px 0 56px}
+.mock-c section::before{display:block;content:"";position:absolute;top:0;left:0;right:0;width:auto;height:12px;margin:0;border:0;transform:none;background:var(--centerline) center/100% 3px no-repeat,var(--asphalt)}
+.mock-c #top::before,.mock-c #map-section::before,.mock-c .cs-panels.tabbed>section::before{display:none}
+#top{background:transparent;padding:44px 0 44px}
+
+/* labels */
+.eyebrow,#before-after .eyebrow,#geocode .eyebrow,#notes .eyebrow,.band .eyebrow,.cs-head .eyebrow,#map-section .passes .eyebrow{display:inline-block;background:var(--inkc);color:var(--news);box-shadow:none;border-radius:0;padding:4px 10px 3px;font:800 13px/1.2 var(--road);letter-spacing:.22em;text-transform:uppercase}
+.lede{color:var(--g5)}
+.byline{border-top:3px solid var(--inkc);border-bottom:1px solid var(--inkc)}
+.byline img{border:2px solid var(--inkc);border-radius:0;filter:grayscale(1) contrast(1.1)}
+
+/* cockpit band: asphalt with a center line */
+.cockpit{background:var(--asphalt) var(--grain);border-bottom:0;position:relative;padding-top:30px}
+.cockpit::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--centerline)}
+.cockpit h2{color:var(--news);text-shadow:2px 2px 0 rgba(198,42,31,.8)}
+.cockpit .lede{color:#cfcac0}
+.cockpit .controls{background:var(--news);color:var(--inkc);border:0;border-top:5px solid var(--lred)}
+.cockpit .controls label,.cockpit .field>label{color:var(--g5);font:800 11.5px/1.2 var(--road);letter-spacing:.12em}
+.controls select,.controls input[type=search],.combo input{background:#fff;border:2px solid var(--inkc);border-radius:0;color:var(--inkc);font-family:var(--road);font-size:16px}
+.controls .chk{background:transparent;color:var(--inkc);border:0;font-weight:700}
+.controls .chk input{accent-color:var(--lred)}
+.controls button,.lg-all,.more{background:var(--lred);color:#fff;border:0;border-radius:0;font:800 14px var(--road);letter-spacing:.12em;text-transform:uppercase}
+.controls button:hover,.lg-all:hover,.more:hover{background:var(--inkc);color:var(--line)}
+.ck-cap{background:var(--hwy);color:#e3eee6;font-family:var(--road)}
+.ck-cap b{font:800 19px var(--road);color:#fff;letter-spacing:.02em}
+.ck-key{background:#fff;color:var(--hwy);border:0;border-radius:5px;font-family:var(--road);font-weight:800}
+.statline,.cockpit .statline{background:var(--news);border:0;border-top:3px solid var(--inkc);color:var(--inkc);font-family:var(--road);font-weight:600}
+.statline b,.cockpit .statline b{font-family:var(--poster);font-weight:400;color:var(--lred);font-size:19px}
+
+/* folds */
+details.fold>summary{background:transparent;border:0;border-top:3px solid var(--inkc);border-bottom:1px solid var(--inkc);border-radius:0;color:var(--inkc);font:800 16px/1.3 var(--road);padding-left:4px}
+details.fold>summary:hover{background:var(--news-d)}
+details.fold>summary::before{background:var(--lred);color:#fff;border:0;border-radius:0;width:24px;height:24px}
+details.fold[open]>summary::before{background:var(--inkc)}
+details.fold>.fold-body,details.fold>.tablewrap,details.fold>ol.fn{background:var(--card);border:0;border-bottom:1px solid var(--inkc)}
+details.fold.map-key>.legend{border:0}
+.legend,.songbar{background:var(--card)}
+.lg-item{border:2px solid var(--inkc);border-radius:0}
+.lg-title{font-weight:800;letter-spacing:.12em}
+
+/* passes: arena ticket stubs */
+.passes h3{font-size:30px}
+.pass-btn{background:var(--card);border:2px solid var(--inkc);border-radius:0;padding:12px 6px 10px;box-shadow:none}
+.pass-hole{display:none}
+.pass-band{margin:-12px -6px 8px;padding:4px 0;background:var(--inkc);color:var(--news);font:800 10.5px var(--road);letter-spacing:.2em;border-bottom:2px dashed var(--news)}
+.pass.honor .pass-btn{background:#fbf5e6}
+.pass.honor .pass-band{background:var(--lred);color:#fff}
+.pass-btn img{border:0;filter:none}
+.pass-name{font-weight:800}
+
+/* case study */
+.cs-bar{background:var(--news) var(--grain)}
+.cs-tabs{border-bottom:3px solid var(--inkc)}
+.cs-tabs button{background:transparent;border:0;border-right:1px solid var(--g3);font:700 14.5px var(--road);margin:0;padding:8px 14px}
+.cs-tabs button[aria-selected=true]{background:var(--inkc);color:var(--news)}
+.cs-tabs button i{border-radius:0;border-color:currentColor}
+.cs-tabs button[aria-selected=true] i{background:var(--lred);color:#fff;border-color:var(--lred)}
+.tiles{border:0;gap:14px;background:transparent}
+.tile,.tile:nth-child(n){background:var(--hwy);color:#fff;border:0;border-radius:12px;padding:20px 22px;box-shadow:inset 0 0 0 4px var(--hwy),inset 0 0 0 6px #fff}
+.tile b{font:800 clamp(32px,4.2vw,48px)/1.05 var(--road);letter-spacing:-.01em;color:#fff}
+#miles .tile:first-child b{color:#fff}
+.tile span{font-weight:600;font-size:15px;color:#e3eee6}
+.card:not(.dark),.box{background:transparent;color:var(--inkc);border:0;border-top:6px solid var(--inkc);border-bottom:2px solid var(--inkc);padding:18px 0 20px;
+  background-image:linear-gradient(var(--inkc),var(--inkc));background-size:100% 1px;background-position:0 4px;background-repeat:no-repeat}
+.card.dark{background:var(--inkc);color:var(--news);border:0;padding:22px}
+.card h3{letter-spacing:.2em;color:var(--lred)}
+.card.dark h3{color:var(--line)}
+.card .btn,.card:not(.dark) .btn,.card.dark .btn{background:transparent;color:inherit;border:2px solid currentColor;border-radius:0;font-weight:800}
+.card .btn:hover,.card.dark .btn:hover{background:var(--lred);color:#fff;border-color:var(--lred)}
+.box:nth-child(n){border-top-color:var(--inkc)}
+.cols>details.box.fold>summary,.cols>details.box.fold:nth-child(n)>summary{background:transparent;border:0;border-top:6px solid var(--inkc);border-bottom:1px solid var(--inkc);box-shadow:none}
+.cols>details.box.fold[open]::details-content,.cols>details.box.fold:nth-child(n)[open]::details-content{background:var(--card);border:0;border-top:6px solid var(--inkc);box-shadow:none}
+.pipeline{background:transparent;border:0;border-top:3px solid var(--inkc);border-bottom:1px solid var(--inkc)}
+.pipeline div{border-right:1px solid var(--g3)}
+.pipeline .n,.pipeline div:nth-child(even) .n{background:var(--inkc);color:var(--news);border:0;border-radius:0;font-family:var(--poster);font-weight:400}
+.pipeline div:last-child .n{background:var(--lred);color:#fff}
+.band{background:var(--asphalt) var(--grain);border:0}
+.band h2{color:var(--news);text-shadow:2px 2px 0 rgba(198,42,31,.8)}
+.band .lede{color:#d8d3c8}
+.band .eyebrow{background:var(--line);color:var(--inkc)}
+.tablewrap{background:var(--card);border:0;border-top:3px solid var(--inkc)}
+th{background:var(--inkc);color:var(--news);box-shadow:none;font-family:var(--road);font-weight:800}
+tbody tr:nth-child(even) td{background:rgba(214,202,172,.35)}
+.skills,details.fold.skills{background:var(--asphalt)}
+details.fold.skills>summary{background:var(--asphalt);color:var(--news);border:0;border-bottom:2px dashed var(--line)}
+.skills th{background:var(--lred)}
+.chart{border-bottom:3px solid var(--inkc)}
+.bar{background:var(--inkc)}
+code{background:var(--news-d)}
+
+footer{background:var(--asphalt) var(--grain);color:#d8d3c8;border-top:0;position:relative;padding-top:56px}
+footer::before{content:"";position:absolute;left:0;right:0;top:22px;height:3px;background:var(--centerline)}
+footer a{color:#fff}
+
+@media (max-width:760px){
+  .lp-top{font-size:11px;letter-spacing:.18em}
+  .banner.lp p.tag{font-size:10.5px;letter-spacing:.08em}
+  .lp-row{gap:10px}
+  .nav .wrap{margin:0 12px;max-width:none;padding:6px 12px}
+  .nav a{font-size:15px}
+  .tile{border-bottom:0!important}
+}

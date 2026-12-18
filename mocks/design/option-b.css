@@ -1,0 +1,154 @@
+/* ===== Option B: Fillmore handbill =====
+   San Francisco dance-hall handbills, 1966-69: Art Nouveau curves, a sunburst, lettering that fills its space,
+   printed in four flat inks (plum, poppy, saffron, teal) on bone paper. All ornaments are original SVG. */
+@font-face{font-family:"Mk Nouveau";font-weight:100 700;font-display:swap;src:url(assets/fonts/mockups/kalnia.woff2) format("woff2")}
+@font-face{font-family:"Mk Book";font-weight:400 900;font-display:swap;src:url(assets/fonts/mockups/alegreya.woff2) format("woff2")}
+@font-face{font-family:"Mk Book";font-style:italic;font-weight:400 900;font-display:swap;src:url(assets/fonts/mockups/alegreya-italic.woff2) format("woff2")}
+
+:root{
+  --plum:#3a1d3f;--plum-d:#25122a;--poppy:#e2502a;--saffron:#f0b43c;--teal:#1f6f69;--teal-l:#2f8f86;--bone:#f5e9cf;--bone-d:#ead9b5;--inkp:#2a1530;
+  --red:var(--poppy);--blue:var(--teal);--gold:var(--saffron);--brown:var(--inkp);--card:#fbf3e0;--cream:var(--bone);--cream2:var(--bone-d);
+  --g1:#f1e3c4;--g2:#dfcaa3;--g3:#b79f7a;--g4:#6e5560;--g5:#4c3349;
+  --poster:"Mk Nouveau",Kalnia,Georgia,serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fleuron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 28'%3E%3Cg fill='none' stroke='%233a1d3f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 14H44M116 14H158'/%3E%3Cpath d='M70 14C60 14 56 5 47 8C41 10 43 18 49 17'/%3E%3Cpath d='M90 14C100 14 104 5 113 8C119 10 117 18 111 17'/%3E%3C/g%3E%3Cpath d='M80 2C86 8 86 20 80 26C74 20 74 8 80 2Z' fill='%23e2502a'/%3E%3Ccircle cx='68' cy='20' r='2.4' fill='%231f6f69'/%3E%3Ccircle cx='92' cy='20' r='2.4' fill='%231f6f69'/%3E%3C/svg%3E");
+}
+body{background:var(--bone) var(--grain);color:var(--inkp);font-family:"Mk Book",Alegreya,Georgia,serif;font-size:18.5px;line-height:1.55}
+a{color:var(--inkp);text-decoration-color:var(--poppy);text-decoration-thickness:2px}
+main a:not(.btn):hover{color:var(--poppy)}
+::selection{background:var(--saffron);color:var(--inkp)}
+:focus-visible{outline:3px solid var(--teal)}
+
+h1,h2,.sc-head h2,.tile b,.statline b,.passes h3{font-family:var(--poster);font-weight:700;letter-spacing:.01em}
+#top h1{font-size:clamp(30px,3.8vw,48px);line-height:1.08;color:var(--plum);text-shadow:none}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--plum)}
+h3{font-weight:700}
+
+/* banner: a handbill header with a sunburst, mirrored whiplash vines and a scalloped edge */
+.banner.handbill{position:relative;z-index:1201;padding:34px 0 46px;border:0;color:var(--bone);
+  background:radial-gradient(ellipse at 50% 115%,rgba(240,180,60,.30),transparent 60%),repeating-conic-gradient(from -90deg at 50% 118%,var(--plum) 0 3.6deg,#4a2650 3.6deg 7.2deg)}
+.banner.handbill::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:16px;z-index:2;background:radial-gradient(circle at 50% 0,var(--plum) 11px,transparent 11.5px) 0 0/26px 16px repeat-x}
+.handbill .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,28px)}
+.hb-orn{flex:0 1 170px;width:170px;height:auto;min-width:0}
+.hb-title{text-align:center;min-width:0}
+.hb-kicker{margin:0 0 6px;font:700 14px/1.2 "Mk Book",Alegreya,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--saffron)}
+.hb-wm{margin:0;font:700 clamp(46px,8vw,112px)/.92 var(--poster);color:var(--bone);letter-spacing:.015em;
+  text-shadow:0 0 0 transparent;-webkit-text-stroke:0}
+.hb-sub{margin:8px 0 0;font:600 clamp(22px,3vw,34px)/1 var(--poster);letter-spacing:.32em;text-transform:uppercase;color:var(--poppy)}
+.banner.handbill p.tag{margin:12px 0 0;padding:0;font:italic 400 17px/1.3 "Mk Book",Alegreya,serif;letter-spacing:.02em;text-transform:none;color:#e9d9bd}
+
+/* nav: a teal band under the scallops */
+.nav{background:var(--teal);border:0;margin:0;padding-top:12px}
+.nav .wrap{justify-content:center;gap:4px 26px}
+.nav a{color:var(--bone);font:700 14px/1.4 "Mk Book",Alegreya,serif;letter-spacing:.16em;text-transform:uppercase}
+.nav a:hover{border-bottom-color:var(--saffron)}
+
+/* section breaks: an Art Nouveau fleuron */
+section{border-top:0;padding:64px 0 56px}
+.mock-b section::before{display:block;content:"";position:absolute;top:14px;left:50%;width:160px;height:28px;margin-left:-80px;background:var(--fleuron) center/contain no-repeat;border:0;transform:none}
+.mock-b #top::before,.mock-b #map-section::before,.mock-b .cs-panels.tabbed>section::before{display:none}
+#top{background:transparent;padding:48px 0 44px;text-align:left}
+
+/* labels: poppy small caps between hairlines */
+.eyebrow,#before-after .eyebrow,#geocode .eyebrow,#notes .eyebrow,.band .eyebrow,.cs-head .eyebrow,#map-section .passes .eyebrow{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--poppy);box-shadow:none;padding:0;border-radius:0;font:700 14px/1.2 "Mk Book",Alegreya,serif;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow::before,.eyebrow::after{content:"";width:28px;height:2px;background:currentColor}
+.lede{color:var(--g5);font-style:italic}
+
+.byline{border-top:2px solid var(--plum);border-bottom:2px solid var(--plum)}
+.byline img{border:3px solid var(--saffron);border-radius:50%;outline:2px solid var(--plum)}
+
+/* cockpit band: deep plum, frames with arched tops */
+.cockpit{background:var(--plum-d) var(--grain);border-bottom:0;position:relative;margin-bottom:40px}
+.cockpit::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:16px;background:radial-gradient(circle at 50% 0,var(--plum-d) 11px,transparent 11.5px) 0 0/26px 16px repeat-x}
+.cockpit h2{color:var(--saffron);text-shadow:none}
+.cockpit .lede{color:#e7d6c8;font-size:17px}
+.cockpit .controls{background:var(--bone);color:var(--inkp);border:0;border-radius:22px 22px 4px 4px;outline:1.5px solid var(--saffron);outline-offset:-6px;padding:14px 16px}
+.cockpit .controls label,.cockpit .field>label{color:var(--g5);font:700 11.5px/1.2 "Mk Book",Alegreya,serif;letter-spacing:.14em}
+.controls select,.controls input[type=search],.combo input{background:#fffaf0;border:1.5px solid var(--plum);border-radius:3px;color:var(--inkp);font-family:"Mk Book",Alegreya,serif;font-size:17px}
+.controls .chk{background:transparent;color:var(--inkp);border:0;font-weight:700}
+.controls .chk input{accent-color:var(--poppy)}
+.controls button,.lg-all,.more{background:var(--poppy);color:#fff;border:0;border-radius:999px;font:700 14px "Mk Book",Alegreya,serif;letter-spacing:.12em;text-transform:uppercase}
+.controls button:hover,.lg-all:hover,.more:hover{background:var(--plum);color:var(--saffron)}
+.ck-right,.ck-left>.ck-cap{border-radius:18px 18px 0 0}
+.ck-right>.ck-cap{border-radius:15px 15px 0 0}
+.ck-cap{background:var(--plum);color:#d9c4c9;font-family:"Mk Book",Alegreya,serif;padding-left:18px}
+.ck-cap b{font:700 21px var(--poster);color:var(--saffron)}
+.ck-key{background:var(--saffron);color:var(--inkp);border:0;border-radius:999px;font-family:"Mk Book",Alegreya,serif}
+.statline,.cockpit .statline{background:var(--bone);border:0;border-top:2px solid var(--plum);color:var(--inkp);font-weight:400}
+.statline b,.cockpit .statline b{font-family:var(--poster);color:var(--poppy);font-size:20px}
+
+/* folds */
+details.fold>summary{background:var(--card);border:1.5px solid var(--plum);border-radius:4px;color:var(--inkp);font:700 17px/1.3 "Mk Book",Alegreya,serif}
+details.fold>summary:hover{background:var(--bone-d)}
+details.fold>summary::before{background:var(--teal);color:var(--bone);border:0;border-radius:50%;width:26px;height:26px}
+details.fold[open]>summary::before{background:var(--poppy)}
+details.fold[open]>summary{border-bottom:1.5px solid var(--saffron)}
+details.fold>.fold-body,details.fold>.tablewrap,details.fold>ol.fn{background:var(--card);border:1.5px solid var(--plum);border-top:0}
+details.fold.map-key>.legend{border:1.5px solid var(--plum);border-top:0}
+.legend,.songbar{background:var(--card)}
+.lg-item{border:1.5px solid var(--plum);border-radius:999px}
+.lg-title{font-weight:700;letter-spacing:.12em}
+
+/* passes: arched-top tickets */
+.passes h3{font-size:30px;color:var(--plum)}
+.pass-btn{background:var(--card);border:1.5px solid var(--plum);border-radius:60px 60px 6px 6px/40px 40px 6px 6px;padding:22px 7px 10px;box-shadow:none}
+.pass-hole{top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--poppy);border:0}
+.pass-band{background:transparent;color:var(--teal);font:700 11px "Mk Book",Alegreya,serif;letter-spacing:.2em;margin-bottom:6px}
+.pass.honor .pass-btn{background:#fff4d6;border-color:var(--poppy)}
+.pass.honor .pass-band{background:transparent;color:var(--poppy)}
+.pass-btn img{border:0;border-radius:40px 40px 0 0/26px 26px 0 0;background:var(--bone-d)}
+.pass-name{font-size:14px}
+
+/* case study */
+.cs-bar{background:var(--bone) var(--grain)}
+.cs-tabs{border-bottom:2px solid var(--plum)}
+.cs-tabs button{background:var(--card);border:1.5px solid var(--plum);border-bottom:0;border-radius:14px 14px 0 0;margin-right:4px;font:700 14.5px "Mk Book",Alegreya,serif}
+.cs-tabs button[aria-selected=true]{background:var(--plum);color:var(--saffron)}
+.cs-tabs button i{border-radius:50%;border-color:currentColor}
+.cs-tabs button[aria-selected=true] i{background:var(--saffron);color:var(--plum)}
+.tiles{border:0;gap:14px;background:transparent}
+.tile,.tile:nth-child(n){border:0;border-radius:90px 90px 6px 6px/56px 56px 6px 6px;text-align:center;padding:30px 18px 20px;color:var(--bone)}
+.tile:nth-child(1){background:var(--poppy)}
+.tile:nth-child(2){background:var(--teal)}
+.tile:nth-child(3){background:var(--saffron);color:var(--inkp)}
+.tile:nth-child(4){background:var(--plum)}
+.tile span{font-size:15px;font-weight:700}
+.card:not(.dark),.box{background:var(--card);color:var(--inkp);border:2px solid var(--plum);border-top:2px solid var(--plum);outline:1.5px solid var(--saffron);outline-offset:-8px;padding:26px}
+.card.dark{background:var(--teal);color:var(--bone);border:2px solid var(--plum);outline:1.5px solid var(--saffron);outline-offset:-8px;padding:26px}
+.card h3{font-family:"Mk Book",Alegreya,serif;letter-spacing:.2em;color:var(--poppy)}
+.card.dark h3{color:var(--saffron)}
+.card .btn,.card:not(.dark) .btn,.card.dark .btn{background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:999px;font-weight:700}
+.card .btn:hover,.card.dark .btn:hover{background:var(--saffron);color:var(--inkp);border-color:var(--saffron)}
+.box:nth-child(n){border-top-color:var(--plum)}
+.cols>details.box.fold>summary,.cols>details.box.fold:nth-child(n)>summary{background:var(--card);border:2px solid var(--plum);box-shadow:none;outline:1.5px solid var(--saffron);outline-offset:-7px}
+.cols>details.box.fold[open]::details-content,.cols>details.box.fold:nth-child(n)[open]::details-content{background:var(--card);border:2px solid var(--plum);box-shadow:none}
+.pipeline{background:var(--card);border:2px solid var(--plum)}
+.pipeline div{border-right:1.5px solid var(--g3)}
+.pipeline .n{background:var(--poppy);border:0;border-radius:50%;font-family:var(--poster)}
+.pipeline div:nth-child(even) .n{background:var(--teal)}
+.pipeline div:last-child .n{background:var(--saffron);color:var(--inkp)}
+.band{background:var(--plum) var(--grain);border:0}
+.band h2{color:var(--saffron);text-shadow:none}
+.band .lede{color:var(--bone)}
+.band .eyebrow{color:var(--saffron)}
+.tablewrap{background:var(--card);border:1.5px solid var(--plum)}
+th{background:var(--plum);color:var(--bone);box-shadow:none;letter-spacing:.14em}
+tbody tr:nth-child(even) td{background:rgba(234,217,181,.5)}
+.skills,details.fold.skills{background:var(--plum)}
+details.fold.skills>summary{background:var(--plum);color:var(--bone);border:0;border-bottom:1.5px solid var(--saffron)}
+.skills th{background:var(--teal)}
+.chart{border-bottom:2px solid var(--plum)}
+.bar{background:var(--teal)}
+
+footer{background:var(--plum) var(--grain);color:#eadbc6;border-top:0;position:relative;padding-top:60px}
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:16px;background:radial-gradient(circle at 50% 100%,var(--plum) 11px,transparent 11.5px) 0 0/26px 16px repeat-x;transform:translateY(-15px)}
+footer a{color:var(--saffron)}
+
+@media (max-width:760px){
+  .hb-orn{flex-basis:54px;width:54px}
+  .hb-kicker{font-size:11px;letter-spacing:.2em}
+  .hb-sub{letter-spacing:.22em}
+  .banner.handbill{padding:24px 0 34px}
+  .nav .wrap{justify-content:flex-start}
+  .tile,.tile:nth-child(n){border-radius:70px 70px 6px 6px/40px 40px 6px 6px}
+}

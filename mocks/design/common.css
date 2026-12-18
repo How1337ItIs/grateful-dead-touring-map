@@ -1,0 +1,19 @@
+/* ===== Design mock-up overlay: shared rules =====
+   The map (#map and its reach inset), the van view and its toggle, the show card and the crew card keep the
+   live page's colors and type: the overlays below may redefine these variables and the body font, so they are
+   pinned back here for those subtrees. */
+.van,.van-toggle,.reach,#map,.showcard,dialog.crewdlg{
+  --red:#d10f2f;--blue:#1740d6;--gold:#f3b61f;--brown:#26170f;--card:#fffaf0;--cream:#f7ecd2;--cream2:#efdfb8;
+  --g1:#f0e3c3;--g2:#dccba2;--g3:#b39d6e;--g4:#6b5a3e;--g5:#43321f;
+  --poster:Shrikhand,"Chango","Abril Fatface","Rockwell Extra Bold","Cooper Black",Georgia,"Times New Roman",serif;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+.van,.showcard,dialog.crewdlg{font-size:17px;line-height:1.6;color:#26170f}
+.van-toggle{font-size:14px}
+.mock .banner{--h:auto}
+.mock footer .wrap{grid-template-columns:1fr}
+.mock footer .wrap>img{display:none}
+.mock .tiles,.mock .card,.mock .box,.mock .pass-btn,.mock .controls button,.mock .more,.mock .sc-cta{box-shadow:none}
+.mock h1,.mock h2,.mock .passes h3{text-shadow:none}
+.mock section::before{display:none}
+.mock .ck-left,.mock .ck-right,.mock .ck-left>.ck-cap,.mock .ck-off{border-color:#f3b61f}

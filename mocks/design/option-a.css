@@ -1,0 +1,172 @@
+/* ===== Option A: Mail-order mailbag =====
+   The fans' side of the tour: mail-order ticket envelopes, typed tape lists, index cards and rubber stamps.
+   Kraft and manila paper, ballpoint blue, stamp red; typewriter labels and marker headings. No hard drop shadows. */
+@font-face{font-family:"Mk Marker";font-display:swap;src:url(assets/fonts/mockups/permanent-marker.woff2) format("woff2")}
+@font-face{font-family:"Mk Typewriter";font-display:swap;src:url(assets/fonts/mockups/special-elite.woff2) format("woff2")}
+@font-face{font-family:"Mk Serif";font-weight:200 900;font-display:swap;src:url(assets/fonts/mockups/source-serif-4.woff2) format("woff2")}
+@font-face{font-family:"Mk Serif";font-style:italic;font-weight:200 900;font-display:swap;src:url(assets/fonts/mockups/source-serif-4-italic.woff2) format("woff2")}
+@font-face{font-family:"Mk Hand";font-weight:500;font-display:swap;src:url(assets/fonts/caveat-500.woff2) format("woff2")}
+@font-face{font-family:"Mk Hand";font-weight:700;font-display:swap;src:url(assets/fonts/caveat-700.woff2) format("woff2")}
+
+:root{
+  --kraft:#c49a5f;--kraft-d:#a97f47;--manila:#efe2c2;--paper:#fbf6e9;--ink:#23201c;--ball:#1f3f9a;--stamp:#b5291f;
+  --tape:rgba(236,226,196,.82);
+  --red:var(--stamp);--blue:var(--ball);--gold:var(--kraft);--brown:var(--ink);--card:var(--paper);--cream:var(--manila);--cream2:#e6d5ad;
+  --g1:#f3e9d0;--g2:#ddcda8;--g3:#b7a37c;--g4:#6f6048;--g5:#4a3f30;
+  --poster:"Mk Marker","Permanent Marker","Marker Felt",cursive;
+  --type:"Mk Typewriter","Special Elite","Courier New",Courier,monospace;
+  --hand:"Mk Hand",Caveat,"Bradley Hand",cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body{background:var(--manila) var(--grain);color:var(--ink);font-family:"Mk Serif","Source Serif 4",Georgia,serif;font-size:17.5px;line-height:1.6}
+a{color:var(--ink);text-decoration-color:var(--ball);text-decoration-thickness:1.5px}
+main a:not(.btn):hover{color:var(--ball)}
+::selection{background:#f1d88a;color:var(--ink)}
+:focus-visible{outline:3px solid var(--ball)}
+
+h1,h2,.sc-head h2,.tile b,.statline b,.passes h3{font-family:var(--poster);font-weight:400;letter-spacing:0}
+#top h1{font-size:clamp(28px,3.6vw,44px);line-height:1.12;color:var(--ink);text-shadow:none}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;color:var(--ink)}
+h3{font-family:var(--type);font-weight:400;letter-spacing:.02em}
+
+/* banner: the front of a mail-order envelope */
+.banner.env{background:var(--kraft) var(--grain);color:var(--ink);padding:26px 0 0;border:0;position:relative}
+.banner.env::after{display:none}
+.env .wrap{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);grid-template-areas:"from to stamp";align-items:start;gap:12px 28px;padding-bottom:22px}
+.env-from{grid-area:from;display:flex;flex-direction:column;font:15px/1.45 var(--type);color:var(--ink);opacity:.85;padding-top:6px}
+.env-from span:first-child{text-transform:uppercase;letter-spacing:.12em}
+.env-to{grid-area:to;text-align:center;padding-top:16px}
+.env-wm{margin:0;font:400 clamp(44px,7vw,86px)/.95 var(--poster);color:var(--ink);letter-spacing:.01em;transform:rotate(-1.5deg)}
+.env-sub{margin:2px 0 0;font:700 clamp(30px,4vw,44px)/1 var(--hand);color:var(--ball);transform:rotate(-1deg)}
+.banner.env p.tag{margin:14px auto 0;padding:5px 0 0;max-width:36em;border-top:1.5px solid rgba(35,32,28,.55);font:15px/1.4 var(--type);letter-spacing:.04em;text-transform:none;color:var(--ink);opacity:.9}
+.env-stamp{grid-area:stamp;justify-self:end;width:260px;height:auto}
+.airmail{height:12px;background:repeating-linear-gradient(-45deg,var(--stamp) 0 16px,var(--paper) 16px 24px,var(--ball) 24px 40px,var(--paper) 40px 48px)}
+
+/* nav: typed folder tabs */
+.nav{background:var(--paper);border:0;border-bottom:1.5px solid rgba(35,32,28,.4);margin:0}
+.nav .wrap{gap:4px 26px}
+.nav a{color:var(--ink);font:15px/1.4 var(--type);letter-spacing:.06em;text-transform:none;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--stamp)}
+
+/* section breaks: a torn, ruled edge instead of rules and diamonds */
+section{border-top:0;padding:56px 0}
+section+section,.case section{border-top:1.5px dashed rgba(35,32,28,.35)}
+#top{background:var(--paper);border-top:0;
+  background-image:linear-gradient(90deg,transparent 64px,rgba(181,41,31,.45) 64px 66px,transparent 66px),repeating-linear-gradient(transparent 0 31px,rgba(31,63,154,.16) 31px 32px);
+  padding:48px 0 40px}
+@media (max-width:760px){#top{background-image:repeating-linear-gradient(transparent 0 31px,rgba(31,63,154,.16) 31px 32px)}}
+
+/* labels: rubber stamps */
+.eyebrow,#before-after .eyebrow,#geocode .eyebrow,#notes .eyebrow,.band .eyebrow,.cs-head .eyebrow,#map-section .passes .eyebrow{display:inline-block;background:transparent;color:var(--stamp);box-shadow:none;border:2.5px solid var(--stamp);border-radius:3px;padding:3px 10px 2px;font:400 15px/1.2 var(--type);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2.5deg);opacity:.9}
+.lede{color:var(--g5);font-style:italic}
+
+/* byline: a snapshot paper-clipped to the card */
+.byline{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.byline img{border:5px solid #fff;border-radius:0;outline:1px solid rgba(0,0,0,.15);transform:rotate(-3deg);box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.byline p{font-family:var(--type);font-size:14.5px}
+
+/* cockpit band: the desk the envelopes were opened on */
+.cockpit{background:#2a2119 var(--grain);border-bottom:0;box-shadow:inset 0 -12px 0 -6px var(--kraft)}
+.cockpit h2{color:var(--paper);text-shadow:none}
+.cockpit .lede{color:#e7dcc4;font-style:normal}
+.cockpit .controls{background:var(--paper) var(--grain);color:var(--ink);border:0;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.cockpit .controls::before,.cockpit .controls::after{content:"";position:absolute;top:-10px;width:70px;height:22px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.cockpit .controls::before{left:-14px;transform:rotate(-8deg)}
+.cockpit .controls::after{right:-14px;transform:rotate(7deg)}
+.cockpit .controls label,.cockpit .field>label{color:var(--g5);font:13px/1.2 var(--type);letter-spacing:.06em;text-transform:uppercase}
+.controls select,.controls input[type=search],.combo input{border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ball);font-family:var(--hand);font-size:21px;font-weight:700}
+.controls .chk{background:transparent;color:var(--ink);border:0;font-family:var(--type)}
+.cockpit .controls .chk{font-size:12.5px}
+.controls .chk input{accent-color:var(--stamp)}
+.controls button,.lg-all,.more{background:var(--ink);color:var(--paper);border:0;font:400 15px var(--type);letter-spacing:.06em}
+.controls button:hover,.lg-all:hover,.more:hover{background:var(--stamp);color:#fff}
+.ck-cap{background:#1d1712;color:#cdbfa3;font-family:var(--type)}
+.ck-cap b{font:400 20px var(--hand);font-weight:700;color:var(--paper)}
+.ck-key{background:var(--paper);color:var(--ink);border:0;font-family:var(--type);font-weight:400}
+.statline,.cockpit .statline{background:var(--paper);border:0;border-top:1.5px dashed var(--g3);font-family:var(--type);font-weight:400}
+.statline b,.cockpit .statline b{font-family:var(--hand);font-weight:700;font-size:22px;color:var(--ball)}
+
+/* folds: manila file folders */
+details.fold>summary{background:var(--manila);border:0;border-top:1.5px solid rgba(35,32,28,.45);border-radius:0;color:var(--ink);font:400 16px/1.35 var(--type);letter-spacing:.02em;padding-left:10px}
+details.fold>summary:hover{background:#e7d6ae}
+details.fold>summary::before{background:transparent;color:var(--stamp);border:2px solid var(--stamp);border-radius:50%;width:24px;height:24px;font:700 17px/1 system-ui,sans-serif}
+details.fold[open]>summary::before{background:var(--stamp);color:#fff}
+details.fold[open]>summary{border-bottom:1.5px dashed rgba(35,32,28,.35)}
+details.fold>.fold-body,details.fold>.tablewrap,details.fold>ol.fn{background:var(--paper);border:0}
+details.fold.map-key>.legend{border:0}
+.legend,.songbar{background:var(--paper);border:0}
+.lg-title{font-family:var(--type);font-weight:400}
+.lg-item{border:1.5px solid rgba(35,32,28,.55);border-radius:2px}
+
+/* passes: snapshots taped to the page */
+.passes h3{font-size:30px}
+.pass-btn{background:#fff;border:0;border-radius:0;padding:20px 7px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.pass:nth-child(odd) .pass-btn{transform:rotate(-1.2deg)}
+.pass:nth-child(even) .pass-btn{transform:rotate(1deg)}
+.pass-btn:hover{transform:translateY(-3px) rotate(0)}
+.pass-hole{top:-8px;width:54px;height:18px;margin-left:-27px;border:0;border-radius:0;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.pass-band{background:transparent;color:var(--ball);font:700 16px/1 var(--hand);letter-spacing:.02em;text-transform:none;margin-bottom:4px}
+.pass.honor .pass-btn{background:#fffdf5}
+.pass.honor .pass-band{background:transparent;color:var(--stamp)}
+.pass-btn img{border:0;background:var(--manila)}
+.pass-name{font-family:var(--type);font-weight:400;font-size:13.5px}
+
+/* case study: index cards, typed tables, stamps for the numbers */
+.cs-bar{background:var(--manila) var(--grain)}
+.cs-tabs{border-bottom:1.5px solid var(--ink)}
+.cs-tabs button{background:var(--manila);border:1.5px solid rgba(35,32,28,.45);border-bottom:0;border-radius:6px 6px 0 0;font:400 14px var(--type);margin-right:2px}
+.cs-tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.cs-tabs button[aria-selected=true] i{background:var(--stamp);color:#fff;border-color:var(--stamp)}
+.cs-tabs button i{border-radius:50%;border-color:var(--stamp);color:var(--stamp)}
+.tiles{border:0;gap:14px;background:transparent}
+.tile,.tile:nth-child(n){background:var(--paper);color:var(--ink);border:0;padding:20px 22px;
+  -webkit-mask:radial-gradient(circle 4px at 50% 0,#0000 97%,#000) 0 0/12px 51% repeat-x,radial-gradient(circle 4px at 50% 100%,#0000 97%,#000) 0 100%/12px 51% repeat-x;
+  mask:radial-gradient(circle 4px at 50% 0,#0000 97%,#000) 0 0/12px 51% repeat-x,radial-gradient(circle 4px at 50% 100%,#0000 97%,#000) 0 100%/12px 51% repeat-x}
+.tile b{color:var(--ball);font-size:clamp(30px,4vw,44px)}
+.tile:nth-child(2) b,.tile:nth-child(4) b{color:var(--stamp)}
+.tile span{font-family:var(--type);font-weight:400;font-size:14px;color:var(--g5)}
+.card:not(.dark),.card.dark,.box{background:var(--paper);color:var(--ink);border:0;border-top:0;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.card:not(.dark)::before,.card.dark::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:var(--tape);transform:rotate(-2deg)}
+.card.dark{background:#fffdf5;border-left:6px solid var(--ball)}
+.card.dark a,.card.dark p.small{color:var(--ink)!important}
+.card h3{font-family:var(--type);font-weight:400;color:var(--stamp)}
+.card .btn,.card:not(.dark) .btn,.card.dark .btn{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font:400 14px var(--type)}
+.card .btn:hover,.card.dark .btn:hover{background:var(--ink);color:var(--paper)}
+.box,.box:nth-child(n){border-top:0}
+.cols>details.box.fold>summary,.cols>details.box.fold:nth-child(n)>summary{background:var(--paper);border:0;border-top:0;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.cols>details.box.fold[open]::details-content,.cols>details.box.fold:nth-child(n)[open]::details-content{background:var(--paper);border:0;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.pipeline{background:var(--paper);border:0}
+.pipeline div{border-right:1.5px dashed var(--g3)}
+.pipeline .n,.pipeline div:nth-child(even) .n,.pipeline div:last-child .n{background:transparent;color:var(--stamp);border:2px solid var(--stamp);border-radius:50%;font-family:var(--type)}
+.pipeline b{font-family:var(--type);font-weight:400}
+.band{background:#2a2119 var(--grain);color:var(--paper);border:0}
+.band h2,.band .lede{color:var(--paper);text-shadow:none}
+.band .eyebrow{color:#f0c9a8;border-color:#f0c9a8}
+.tablewrap{background:var(--paper);border:0}
+th{background:var(--paper);color:var(--ink);font:400 13px var(--type);letter-spacing:.06em;box-shadow:inset 0 -3px 0 -1px var(--ink)}
+tbody tr:nth-child(even) td{background:transparent}
+td{border-bottom:1px solid rgba(31,63,154,.18)}
+.skills,details.fold.skills{background:#2a2119}
+details.fold.skills>summary{background:#2a2119;color:var(--paper);border-bottom:1.5px dashed var(--kraft)}
+.skills th{background:#2a2119;color:var(--paper);box-shadow:inset 0 -3px 0 -1px var(--kraft)}
+.chart{border-bottom:2px solid var(--ink)}
+.bar{background:var(--ball)}
+code{background:var(--manila);font-family:var(--type)}
+
+/* footer: the back flap */
+footer{background:var(--kraft) var(--grain);color:var(--ink);border-top:0;position:relative;padding-top:52px}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(-45deg,var(--stamp) 0 16px,var(--paper) 16px 24px,var(--ball) 24px 40px,var(--paper) 40px 48px)}
+footer a{color:var(--ink)}
+footer p{font-size:14.5px}
+
+@media (max-width:860px){
+  .env .wrap{grid-template-columns:1fr auto;grid-template-areas:"from stamp" "to to";gap:4px 12px}
+  .env-stamp{width:150px}
+  .env-from{font-size:13px}
+  .env-to{padding-top:6px}
+}
+@media (max-width:760px){
+  .tiles{gap:10px}
+  .tile{border-bottom:0!important}
+  .nav a{font-size:14px}
+}
