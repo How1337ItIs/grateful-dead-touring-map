@@ -1115,14 +1115,16 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
 /* ===== Design mock-up overlay: shared rules =====
    The map (#map and its reach inset), the van view and its toggle, the show card and the crew card keep the
    live page's colors and type: the overlays below may redefine these variables and the body font, so they are
-   pinned back here for those subtrees. */
+   pinned back here for those subtrees. The van sets its own --gold and text color, so those are left to it. */
 .van,.van-toggle,.reach,#map,.showcard,dialog.crewdlg{
-  --red:#d10f2f;--blue:#1740d6;--gold:#f3b61f;--brown:#26170f;--card:#fffaf0;--cream:#f7ecd2;--cream2:#efdfb8;
+  --red:#d10f2f;--blue:#1740d6;--brown:#26170f;--card:#fffaf0;--cream:#f7ecd2;--cream2:#efdfb8;
   --g1:#f0e3c3;--g2:#dccba2;--g3:#b39d6e;--g4:#6b5a3e;--g5:#43321f;
   --poster:Shrikhand,"Chango","Abril Fatface","Rockwell Extra Bold","Cooper Black",Georgia,"Times New Roman",serif;
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
 }
-.van,.showcard,dialog.crewdlg{font-size:17px;line-height:1.6;color:#26170f}
+.van-toggle,.reach,#map,.showcard,dialog.crewdlg{--gold:#f3b61f}
+.van,#map,.showcard,dialog.crewdlg{font-size:17px;line-height:1.6}
+.reach{line-height:1.6}
 .van-toggle{font-size:14px}
 .mock .banner{--h:auto}
 .mock footer .wrap{grid-template-columns:1fr}
@@ -1131,6 +1133,12 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
 .mock h1,.mock h2,.mock .passes h3{text-shadow:none}
 .mock section::before{display:none}
 .mock .ck-left,.mock .ck-right,.mock .ck-left>.ck-cap,.mock .ck-off{border-color:#f3b61f}
+/* the windshield stretches to the map column's height on wide screens: hold the column's captions to the live heights */
+@media (min-width:1000px){
+  .mock .ck-left>.ck-cap{box-sizing:border-box;height:76.4px}
+  .mock .cockpit .statline{box-sizing:border-box;height:45.2px;align-items:center;align-content:center;line-height:1.25}
+  .mock .cockpit .statline b{line-height:1.1}
+}
 
 /* ===== Option C: On the road (letterpress and road atlas) =====
    The tour as logistics: wood-type arena show posters printed in black and red on newsprint, with the glovebox
@@ -1285,6 +1293,15 @@ footer a{color:#fff}
   .nav a{font-size:15px}
   .tile{border-bottom:0!important}
 }
+
+/* ===== Loaded after every option: the van view, show card and crew card keep the live page's look ===== */
+:where(.van,.showcard,dialog.crewdlg) a{color:var(--brown);text-decoration-color:var(--red);text-decoration-thickness:2px}
+:where(.van,.showcard,dialog.crewdlg) h3{font-family:inherit;font-weight:800;letter-spacing:.02em}
+.showcard .sc-head h2{color:#fff;text-shadow:2px 2px 0 #26170f;background:none;filter:none;font-weight:400;letter-spacing:.005em}
+/* the van's first-show card shares the page's .card class: restate the van's own rules over the overlays' card rules */
+.mock .van-pop .card{max-width:620px;background:#f4ecd8;color:#241a10;border:3px solid #241a10;padding:16px 22px;box-shadow:6px 6px 0 rgba(0,0,0,.5);outline:0;position:static}
+.mock .van-pop .card::before,.mock .van-pop .card::after{content:none}
+@media (max-width:760px){.mock .van-pop.first .card{padding:6px 12px 8px;border-width:2px;box-shadow:3px 3px 0 rgba(0,0,0,.5)}}
 
 </style>
 </head>

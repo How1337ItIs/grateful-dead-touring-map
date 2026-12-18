@@ -1,0 +1,79 @@
+/* ===== Option D (D1): hybrid. C's wood-type poster, guide-sign nav, road bands and ticket stubs, printed in
+   B's four flat inks: plum replaces black, poppy replaces red, teal replaces sign green, saffron draws the lines.
+   Handmade touches kept light: off-register second ink, worn wood type, a brushed underline, a faint sunrise. ===== */
+@font-face{font-family:"Mk Hand";font-weight:700;font-display:swap;src:url(assets/fonts/caveat-700.woff2) format("woff2")}
+
+:root{
+  --news:#f5e9cf;--news-d:#ead9b5;--inkc:#3a1d3f;--lred:#e2502a;--hwy:#1f6f69;--asphalt:#2a1530;--line:#f0b43c;
+  --plum:#3a1d3f;--poppy:#e2502a;--saffron:#f0b43c;--teal:#1f6f69;
+  --card:#fbf3e0;--g1:#f1e3c4;--g2:#dfcaa3;--g3:#b79f7a;--g4:#6e5560;--g5:#4c3349;
+  --hand:"Mk Hand",Caveat,"Bradley Hand",cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ink-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* off-register second ink: poppy under plum headlines, teal under section heads */
+#top h1{color:var(--plum);text-shadow:2.5px 2px 0 rgba(226,80,42,.7)}
+.mock-d h2{color:var(--plum);text-shadow:2px 1.5px 0 rgba(31,111,105,.45)}
+.mock-d .cockpit h2,.mock-d .band h2{color:var(--news);text-shadow:2.5px 2px 0 rgba(226,80,42,.9)}
+
+/* banner: the poster on bone stock, with a faint saffron sunrise behind the type */
+.banner.lp-d{background:repeating-conic-gradient(from -90deg at 50% 108%,rgba(240,180,60,.15) 0 3.6deg,transparent 3.6deg 7.2deg),radial-gradient(ellipse at 50% 100%,rgba(240,180,60,.28),transparent 62%),var(--news) var(--grain)}
+.lp-d .lp-top{color:var(--poppy)}
+.lp-d .lp-top span{color:var(--teal)}
+.lp-d .lp-wm{background:var(--worn),var(--plum);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(3px 2px 0 rgba(226,80,42,.85))}
+.lp-d .lp-sub{color:var(--teal)}
+.lp-d .lp-rule{border-color:var(--plum)}
+.lp-swash{display:block;width:min(320px,70%);height:auto;margin:2px auto 0}
+.lp-d p.tag{margin-top:6px;color:var(--plum)}
+
+/* nav: teal guide sign with a bone inner border */
+.mock-d .nav .wrap{border-color:var(--news)}
+.mock-d .nav a{color:var(--news)}
+
+/* labels: poppy wood-type blocks */
+.mock-d .eyebrow,.mock-d #before-after .eyebrow,.mock-d #geocode .eyebrow,.mock-d #notes .eyebrow,.mock-d .cs-head .eyebrow,.mock-d #map-section .passes .eyebrow{background:var(--poppy);color:var(--news)}
+.mock-d .band .eyebrow{background:var(--saffron);color:var(--plum)}
+
+/* cockpit band: plum road, saffron center line */
+.mock-d .cockpit .lede{color:#e3d3d6}
+.mock-d .cockpit .controls{border-top-color:var(--saffron)}
+.mock-d .controls button,.mock-d .lg-all,.mock-d .more{background:var(--poppy)}
+.mock-d .controls button:hover,.mock-d .lg-all:hover,.mock-d .more:hover{background:var(--plum);color:var(--saffron)}
+.mock-d .ck-key{color:var(--teal)}
+.mock-d .statline b,.mock-d .cockpit .statline b{color:var(--poppy)}
+
+/* tiles: four road signs, one per ink */
+.mock-d .tile:nth-child(1){--sc:var(--poppy)}
+.mock-d .tile:nth-child(2){--sc:var(--teal)}
+.mock-d .tile:nth-child(3){--sc:var(--saffron)}
+.mock-d .tile:nth-child(4){--sc:var(--plum)}
+.mock-d .tile,.mock-d .tile:nth-child(n){background:var(--sc);color:var(--news);box-shadow:inset 0 0 0 4px var(--sc),inset 0 0 0 6px var(--news)}
+.mock-d .tile b,.mock-d #miles .tile:first-child b{color:var(--news)}
+.mock-d .tile span{color:var(--news)}
+.mock-d .tile:nth-child(3),.mock-d .tile:nth-child(3) b,.mock-d .tile:nth-child(3) span{color:var(--plum)}
+.mock-d .tile:nth-child(3){box-shadow:inset 0 0 0 4px var(--sc),inset 0 0 0 6px var(--plum)}
+
+/* ticket stubs: teal crew bands, a poppy promoter band */
+.mock-d .pass-btn{border-color:var(--plum)}
+.mock-d .pass-band{background:var(--teal);color:var(--news);border-bottom-color:var(--news)}
+.mock-d .pass.honor .pass-band{background:var(--poppy)}
+
+/* cards and tabs */
+.mock-d .card.dark{background:var(--teal);color:var(--news)}
+.mock-d .card.dark h3{color:var(--saffron)}
+.mock-d .card h3{color:var(--poppy)}
+.mock-d .cs-tabs button[aria-selected=true]{background:var(--plum);color:var(--saffron)}
+.mock-d .cs-tabs button[aria-selected=true] i{background:var(--poppy);border-color:var(--poppy)}
+.mock-d .pipeline .n{background:var(--teal)}
+.mock-d .pipeline div:nth-child(even) .n{background:var(--plum)}
+.mock-d .pipeline div:last-child .n{background:var(--poppy)}
+.mock-d .bar{background:var(--teal)}
+.mock-d th{background:var(--plum);color:var(--news)}
+.mock-d .skills th{background:var(--teal)}
+.mock-d .band .eyebrow{background:var(--saffron)}
+.mock-d footer a{color:var(--saffron)}
+
+@media (max-width:760px){
+  .lp-swash{width:62%}
+}

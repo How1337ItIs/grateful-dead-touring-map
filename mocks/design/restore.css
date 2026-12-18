@@ -1,0 +1,8 @@
+/* ===== Loaded after every option: the van view, show card and crew card keep the live page's look ===== */
+:where(.van,.showcard,dialog.crewdlg) a{color:var(--brown);text-decoration-color:var(--red);text-decoration-thickness:2px}
+:where(.van,.showcard,dialog.crewdlg) h3{font-family:inherit;font-weight:800;letter-spacing:.02em}
+.showcard .sc-head h2{color:#fff;text-shadow:2px 2px 0 #26170f;background:none;filter:none;font-weight:400;letter-spacing:.005em}
+/* the van's first-show card shares the page's .card class: restate the van's own rules over the overlays' card rules */
+.mock .van-pop .card{max-width:620px;background:#f4ecd8;color:#241a10;border:3px solid #241a10;padding:16px 22px;box-shadow:6px 6px 0 rgba(0,0,0,.5);outline:0;position:static}
+.mock .van-pop .card::before,.mock .van-pop .card::after{content:none}
+@media (max-width:760px){.mock .van-pop.first .card{padding:6px 12px 8px;border-width:2px;box-shadow:3px 3px 0 rgba(0,0,0,.5)}}

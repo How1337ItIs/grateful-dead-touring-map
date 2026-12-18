@@ -1,0 +1,57 @@
+/* ===== Option D2: D plus a heavier hand. Hand-inked (slightly wobbly) borders drawn by an SVG displacement filter
+   on border-only layers, so text is never distorted; rough-edged road bands; worn wood type on the headlines;
+   a third, uneven ink pass; hand-lettered subtitle; fold creases and edge wear on the poster. ===== */
+
+/* paper wear: fold creases and darker edges on the poster stock */
+.banner.lp-d{position:relative}
+.banner.lp-d::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent calc(50% - 1px),rgba(58,29,63,.08) calc(50% - 1px) 50%,rgba(255,255,255,.38) 50% calc(50% + 1px),transparent calc(50% + 1px)),
+    linear-gradient(transparent calc(50% - 1px),rgba(58,29,63,.07) calc(50% - 1px) 50%,rgba(255,255,255,.32) 50% calc(50% + 1px),transparent calc(50% + 1px)),
+    radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(120,70,40,.16) 100%)}
+.banner.lp-d .wrap{position:relative}
+
+/* uneven registration: a saffron pass under the poppy one, each a little off in its own direction */
+.lp-d .lp-wm{filter:drop-shadow(3px 2px 0 rgba(226,80,42,.85)) drop-shadow(-2px 2px 0 rgba(240,180,60,.75))}
+.lp-d .lp-rule{border-color:var(--plum);filter:url(#inkWobble)}
+.lp-d .lp-poster{border:0;background:none;position:relative}
+.lp-d .lp-poster::before,.lp-d .lp-poster::after{content:"";position:absolute;left:0;right:0;height:13px;border-top:7px solid var(--plum);border-bottom:2px solid var(--plum);filter:url(#inkWobble);pointer-events:none}
+.lp-d .lp-poster::before{top:0}
+.lp-d .lp-poster::after{bottom:0;border-top-width:2px;border-bottom-width:7px}
+
+/* hand-lettered subtitle under the wood type */
+.lp-d .lp-sub{font:700 clamp(30px,4.4vw,56px)/1 var(--hand);text-transform:none;letter-spacing:.01em;color:var(--teal);transform:rotate(-2deg)}
+
+/* worn wood type on page headlines */
+.mock-d2 #top h1,.mock-d2 h2{color:transparent;background:var(--worn),var(--plum);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(2.5px 2px 0 rgba(226,80,42,.6))}
+.mock-d2 h2{filter:drop-shadow(2px 1.5px 0 rgba(31,111,105,.5))}
+.mock-d2 .cockpit h2,.mock-d2 .band h2{background:var(--worn),var(--news);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(2.5px 2px 0 rgba(226,80,42,.9))}
+.mock-d2 .showcard h2{color:inherit;background:none;filter:none}
+
+/* labels: blocks set slightly crooked, like hand-fed sheets */
+.mock-d2 .eyebrow{transform:rotate(-1.5deg)}
+.mock-d2 .cs-head .eyebrow,.mock-d2 #geocode .eyebrow{transform:rotate(1deg)}
+
+/* hand-inked borders: the element drops its ruled border and a filtered layer draws it instead */
+.mock-d2 .nav .wrap{border-color:transparent;position:relative}
+.mock-d2 .nav .wrap::after{content:"";position:absolute;inset:0;border:2px solid var(--news);border-radius:9px;filter:url(#inkWobble);pointer-events:none}
+.mock-d2 .tile{position:relative}
+.mock-d2 .tile,.mock-d2 .tile:nth-child(n){box-shadow:none}
+.mock-d2 .tile::after{content:"";position:absolute;inset:5px;border:2px solid var(--news);border-radius:8px;filter:url(#inkWobble);pointer-events:none}
+.mock-d2 .tile:nth-child(3)::after{border-color:var(--plum)}
+.mock-d2 .pass-btn{border-color:transparent}
+.mock-d2 .pass-btn::after{content:"";position:absolute;inset:-2px;border:2px solid var(--plum);filter:url(#inkWobble);pointer-events:none}
+.mock-d2 .pass-band{border-bottom:0;background-image:radial-gradient(circle,var(--news) 1.4px,transparent 1.8px);background-size:7px 4px;background-position:0 100%;background-repeat:repeat-x;padding-bottom:6px}
+.mock-d2 .cockpit .controls{position:relative;border-top-color:transparent}
+.mock-d2 .cockpit .controls::after{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:var(--saffron);filter:url(#inkWobble);pointer-events:none}
+.mock-d2 .card:not(.dark),.mock-d2 .box{position:relative;border-top-color:transparent;border-bottom-color:transparent;background-image:none}
+.mock-d2 .card:not(.dark)::after,.mock-d2 .box::after{content:"";position:absolute;inset:0;border-top:6px solid var(--plum);border-bottom:2px solid var(--plum);filter:url(#inkWobble);pointer-events:none}
+.mock-d2 details.fold>summary{border-top-color:transparent;position:relative}
+.mock-d2 details.fold>summary::after{content:"";position:absolute;left:0;right:0;top:-3px;border-top:3px solid var(--plum);filter:url(#inkWobble);pointer-events:none}
+
+/* road bands with rough, hand-cut edges */
+.mock-d2 section::before{filter:url(#inkRough);height:13px}
+.mock-d2 .cockpit::before{filter:url(#inkWobble)}
+
+/* a touch of ink spread on the stub and sign numbers */
+.mock-d2 .tile b{text-shadow:0 0 1px currentColor}
