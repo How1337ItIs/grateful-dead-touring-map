@@ -939,16 +939,369 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
   .cs-panels.tabbed>section[hidden]{display:block!important;content-visibility:visible!important;padding:24px 0!important}
   .reach{display:none!important}
 }
+
+/* ===== Poster theme (body.poster): a wood-type tour poster on bone stock in four flat inks (plum, poppy, teal,
+   saffron), with guide-sign navigation, road bands and ticket-stub passes, and a hand-inked finish.
+   It is layered over the styles above and must leave the map, the van view, the show card and the crew card exactly
+   as they were: these rules redefine shared variables and the body font, so they are pinned back for those subtrees.
+   The van sets its own --gold and text color, so those are left to it. */
+.van,.van-toggle,.reach,#map,.showcard,dialog.crewdlg{
+  --red:#d10f2f;--blue:#1740d6;--brown:#26170f;--card:#fffaf0;--cream:#f7ecd2;--cream2:#efdfb8;
+  --g1:#f0e3c3;--g2:#dccba2;--g3:#b39d6e;--g4:#6b5a3e;--g5:#43321f;
+  --poster:Shrikhand,"Chango","Abril Fatface","Rockwell Extra Bold","Cooper Black",Georgia,"Times New Roman",serif;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+.van-toggle,.reach,#map,.showcard,dialog.crewdlg{--gold:#f3b61f}
+.van,#map,.showcard,dialog.crewdlg{font-size:17px;line-height:1.6}
+.reach{line-height:1.6}
+.van-toggle{font-size:14px}
+.poster footer .wrap{grid-template-columns:1fr}
+.poster .tiles,.poster .card,.poster .box,.poster .pass-btn,.poster .controls button,.poster .more,.poster .sc-cta{box-shadow:none}
+.poster h1,.poster h2,.poster .passes h3{text-shadow:none}
+.poster section::before{display:none}
+.poster .ck-left,.poster .ck-right,.poster .ck-left>.ck-cap,.poster .ck-off{border-color:#f3b61f}
+/* the windshield stretches to the map column's height on wide screens: hold the column's captions to the live heights */
+@media (min-width:1000px){
+  .poster .ck-left>.ck-cap{box-sizing:border-box;height:76.4px}
+  .poster .cockpit .statline{box-sizing:border-box;height:45.2px;align-items:center;align-content:center;line-height:1.25}
+  .poster .cockpit .statline b{line-height:1.1}
+}
+
+/* poster structure: wood-type banner, guide-sign nav, road bands, ticket stubs (the four inks are set further down) */
+@font-face{font-family:"Poster Wood";font-display:swap;src:url(assets/fonts/alfa-slab-one.woff2) format("woff2")}
+@font-face{font-family:"Poster Road";font-weight:100 900;font-display:swap;src:url(assets/fonts/overpass.woff2) format("woff2")}
+
+:root{
+  --news:#efe7d4;--news-d:#e2d6b8;--inkc:#1c1b19;--lred:#c62a1f;--hwy:#2d6a47;--asphalt:#232427;--line:#e9b52c;
+  --red:var(--lred);--blue:var(--hwy);--gold:var(--line);--brown:var(--inkc);--card:#f6f0e1;--cream:var(--news);--cream2:var(--news-d);
+  --g1:#e9e0ca;--g2:#d6caac;--g3:#a99d82;--g4:#655d4d;--g5:#433d33;
+  --poster:"Poster Wood","Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;
+  --road:"Poster Road",Overpass,"Highway Gothic","Arial Narrow",Arial,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --worn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .94 0 0 0 0 .91 0 0 0 0 .83 0 0 0 18 -13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  --centerline:repeating-linear-gradient(90deg,var(--line) 0 34px,transparent 34px 58px);
+}
+body{background:var(--news) var(--grain);color:var(--inkc);font-family:var(--road);font-size:17px;line-height:1.6}
+a{color:var(--inkc);text-decoration-color:var(--lred);text-decoration-thickness:2px}
+main a:not(.btn):hover{color:var(--lred)}
+::selection{background:var(--line);color:var(--inkc)}
+:focus-visible{outline:3px solid var(--hwy)}
+
+h1,h2,.sc-head h2,.passes h3{font-family:var(--poster);font-weight:400;letter-spacing:.005em}
+#top h1{font-size:clamp(30px,3.8vw,48px);line-height:1.08;color:var(--inkc);text-shadow:2px 2px 0 rgba(198,42,31,.55)}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12;color:var(--inkc)}
+.poster h2{text-shadow:1.5px 1.5px 0 rgba(198,42,31,.5)}
+h3{font-weight:800}
+
+/* banner: a wood-type show poster between brass rules */
+.banner.lp{background:var(--news) var(--grain);color:var(--inkc);padding:26px 0 22px;border:0}
+.banner.lp::after{display:none}
+.banner.lp .wrap{display:block}
+.banner.lp p{max-width:none}
+.lp-poster{text-align:center;padding:22px 0 20px;border-top:7px solid var(--inkc);border-bottom:7px solid var(--inkc);
+  background:linear-gradient(var(--inkc),var(--inkc)) left 0 top 5px/100% 2px no-repeat,linear-gradient(var(--inkc),var(--inkc)) left 0 bottom 5px/100% 2px no-repeat}
+.lp-top{margin:0 0 8px;font:800 15px/1.2 var(--road);letter-spacing:.32em;text-transform:uppercase;color:var(--lred)}
+.lp-top span{letter-spacing:0;margin:0 .35em}
+.lp-wm{margin:0;font:400 clamp(38px,6.7vw,98px)/.95 var(--poster);text-transform:uppercase;letter-spacing:.01em;
+  color:transparent;background:var(--worn),var(--inkc);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(3px 2px 0 rgba(198,42,31,.85))}
+.lp-row{display:flex;align-items:center;gap:18px;margin:10px auto 0;max-width:760px}
+.lp-rule{flex:1;height:10px;border-top:3px solid var(--inkc);border-bottom:3px solid var(--inkc)}
+.lp-sub{margin:0;font:400 clamp(24px,3.6vw,46px)/1 var(--poster);text-transform:uppercase;letter-spacing:.06em;color:var(--lred)}
+.banner.lp p.tag{margin:12px 0 0;padding:0;font:700 15px/1.3 var(--road);letter-spacing:.2em;text-transform:uppercase;color:var(--inkc)}
+
+/* nav: a guide sign */
+.nav{background:var(--hwy);border:0;margin:0;padding:6px 0}
+.nav .wrap{border:2px solid #fff;border-radius:8px;max-width:calc(var(--max) - 48px);padding:7px 18px;gap:4px 28px}
+.nav a{color:#fff;font:700 16px/1.3 var(--road);letter-spacing:.01em;text-transform:none}
+.nav a:hover{border-bottom-color:var(--line)}
+
+/* section breaks: a road with a dashed center line */
+section{border-top:0;padding:62px 0 56px}
+.poster section::before{display:block;content:"";position:absolute;top:0;left:0;right:0;width:auto;height:12px;margin:0;border:0;transform:none;background:var(--centerline) center/100% 3px no-repeat,var(--asphalt)}
+.poster #top::before,.poster #map-section::before,.poster .cs-panels.tabbed>section::before{display:none}
+#top{background:transparent;padding:44px 0 44px}
+
+/* labels */
+.eyebrow,#before-after .eyebrow,#geocode .eyebrow,#notes .eyebrow,.band .eyebrow,.cs-head .eyebrow,#map-section .passes .eyebrow{display:inline-block;background:var(--inkc);color:var(--news);box-shadow:none;border-radius:0;padding:4px 10px 3px;font:800 13px/1.2 var(--road);letter-spacing:.22em;text-transform:uppercase}
+.lede{color:var(--g5)}
+.byline{border-top:3px solid var(--inkc);border-bottom:1px solid var(--inkc)}
+.byline img{border:2px solid var(--inkc);border-radius:0;filter:grayscale(1) contrast(1.1)}
+
+/* cockpit band: asphalt with a center line */
+.cockpit{background:var(--asphalt) var(--grain);border-bottom:0;position:relative;padding-top:30px}
+.cockpit::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--centerline)}
+.cockpit h2{color:var(--news);text-shadow:2px 2px 0 rgba(198,42,31,.8)}
+.cockpit .lede{color:#cfcac0}
+.cockpit .controls{background:var(--news);color:var(--inkc);border:0;border-top:5px solid var(--lred)}
+.cockpit .controls label,.cockpit .field>label{color:var(--g5);font:800 11.5px/1.2 var(--road);letter-spacing:.12em}
+.controls select,.controls input[type=search],.combo input{background:#fff;border:2px solid var(--inkc);border-radius:0;color:var(--inkc);font-family:var(--road);font-size:16px}
+.controls .chk{background:transparent;color:var(--inkc);border:0;font-weight:700}
+.controls .chk input{accent-color:var(--lred)}
+.controls button,.lg-all,.more{background:var(--lred);color:#fff;border:0;border-radius:0;font:800 14px var(--road);letter-spacing:.12em;text-transform:uppercase}
+.controls button:hover,.lg-all:hover,.more:hover{background:var(--inkc);color:var(--line)}
+.ck-cap{background:var(--hwy);color:#e3eee6;font-family:var(--road)}
+.ck-cap b{font:800 19px var(--road);color:#fff;letter-spacing:.02em}
+.ck-key{background:#fff;color:var(--hwy);border:0;border-radius:5px;font-family:var(--road);font-weight:800}
+.statline,.cockpit .statline{background:var(--news);border:0;border-top:3px solid var(--inkc);color:var(--inkc);font-family:var(--road);font-weight:600}
+.statline b,.cockpit .statline b{font-family:var(--poster);font-weight:400;color:var(--lred);font-size:19px}
+
+/* folds */
+details.fold>summary{background:transparent;border:0;border-top:3px solid var(--inkc);border-bottom:1px solid var(--inkc);border-radius:0;color:var(--inkc);font:800 16px/1.3 var(--road);padding-left:4px}
+details.fold>summary:hover{background:var(--news-d)}
+details.fold>summary::before{background:var(--lred);color:#fff;border:0;border-radius:0;width:24px;height:24px}
+details.fold[open]>summary::before{background:var(--inkc)}
+details.fold>.fold-body,details.fold>.tablewrap,details.fold>ol.fn{background:var(--card);border:0;border-bottom:1px solid var(--inkc)}
+details.fold.map-key>.legend{border:0}
+.legend,.songbar{background:var(--card)}
+.lg-item{border:2px solid var(--inkc);border-radius:0}
+.lg-title{font-weight:800;letter-spacing:.12em}
+
+/* passes: arena ticket stubs */
+.passes h3{font-size:30px}
+.pass-btn{background:var(--card);border:2px solid var(--inkc);border-radius:0;padding:12px 6px 10px;box-shadow:none}
+.pass-hole{display:none}
+.pass-band{margin:-12px -6px 8px;padding:4px 0;background:var(--inkc);color:var(--news);font:800 10.5px var(--road);letter-spacing:.2em;border-bottom:2px dashed var(--news)}
+.pass.honor .pass-btn{background:#fbf5e6}
+.pass.honor .pass-band{background:var(--lred);color:#fff}
+.pass-btn img{border:0;filter:none}
+.pass-name{font-weight:800}
+
+/* case study */
+.cs-bar{background:var(--news) var(--grain)}
+.cs-tabs{border-bottom:3px solid var(--inkc)}
+.cs-tabs button{background:transparent;border:0;border-right:1px solid var(--g3);font:700 14.5px var(--road);margin:0;padding:8px 14px}
+.cs-tabs button[aria-selected=true]{background:var(--inkc);color:var(--news)}
+.cs-tabs button i{border-radius:0;border-color:currentColor}
+.cs-tabs button[aria-selected=true] i{background:var(--lred);color:#fff;border-color:var(--lred)}
+.tiles{border:0;gap:14px;background:transparent}
+.tile,.tile:nth-child(n){background:var(--hwy);color:#fff;border:0;border-radius:12px;padding:20px 22px;box-shadow:inset 0 0 0 4px var(--hwy),inset 0 0 0 6px #fff}
+.tile b{font:800 clamp(32px,4.2vw,48px)/1.05 var(--road);letter-spacing:-.01em;color:#fff}
+#miles .tile:first-child b{color:#fff}
+.tile span{font-weight:600;font-size:15px;color:#e3eee6}
+.card:not(.dark),.box{background:transparent;color:var(--inkc);border:0;border-top:6px solid var(--inkc);border-bottom:2px solid var(--inkc);padding:18px 0 20px;
+  background-image:linear-gradient(var(--inkc),var(--inkc));background-size:100% 1px;background-position:0 4px;background-repeat:no-repeat}
+.card.dark{background:var(--inkc);color:var(--news);border:0;padding:22px}
+.card h3{letter-spacing:.2em;color:var(--lred)}
+.card.dark h3{color:var(--line)}
+.card .btn,.card:not(.dark) .btn,.card.dark .btn{background:transparent;color:inherit;border:2px solid currentColor;border-radius:0;font-weight:800}
+.card .btn:hover,.card.dark .btn:hover{background:var(--lred);color:#fff;border-color:var(--lred)}
+.box:nth-child(n){border-top-color:var(--inkc)}
+.cols>details.box.fold>summary,.cols>details.box.fold:nth-child(n)>summary{background:transparent;border:0;border-top:6px solid var(--inkc);border-bottom:1px solid var(--inkc);box-shadow:none}
+.cols>details.box.fold[open]::details-content,.cols>details.box.fold:nth-child(n)[open]::details-content{background:var(--card);border:0;border-top:6px solid var(--inkc);box-shadow:none}
+.pipeline{background:transparent;border:0;border-top:3px solid var(--inkc);border-bottom:1px solid var(--inkc)}
+.pipeline div{border-right:1px solid var(--g3)}
+.pipeline .n,.pipeline div:nth-child(even) .n{background:var(--inkc);color:var(--news);border:0;border-radius:0;font-family:var(--poster);font-weight:400}
+.pipeline div:last-child .n{background:var(--lred);color:#fff}
+.band{background:var(--asphalt) var(--grain);border:0}
+.band h2{color:var(--news);text-shadow:2px 2px 0 rgba(198,42,31,.8)}
+.band .lede{color:#d8d3c8}
+.band .eyebrow{background:var(--line);color:var(--inkc)}
+.tablewrap{background:var(--card);border:0;border-top:3px solid var(--inkc)}
+th{background:var(--inkc);color:var(--news);box-shadow:none;font-family:var(--road);font-weight:800}
+tbody tr:nth-child(even) td{background:rgba(214,202,172,.35)}
+.skills,details.fold.skills{background:var(--asphalt)}
+details.fold.skills>summary{background:var(--asphalt);color:var(--news);border:0;border-bottom:2px dashed var(--line)}
+.skills th{background:var(--lred)}
+.chart{border-bottom:3px solid var(--inkc)}
+.bar{background:var(--inkc)}
+code{background:var(--news-d)}
+
+footer{background:var(--asphalt) var(--grain);color:#d8d3c8;border-top:0;position:relative;padding-top:56px}
+footer::before{content:"";position:absolute;left:0;right:0;top:22px;height:3px;background:var(--centerline)}
+footer a{color:#fff}
+
+@media (max-width:760px){
+  .lp-top{font-size:11px;letter-spacing:.18em}
+  .banner.lp p.tag{font-size:min(11px,calc((100vw - 32px) / 35));letter-spacing:.05em;white-space:nowrap}
+  .lp-row{gap:10px}
+  .nav .wrap{margin:0 12px;max-width:none;padding:6px 12px}
+  .nav a{font-size:15px}
+  .tile{border-bottom:0!important}
+}
+
+/* poster inks: plum for black, poppy for red, teal for sign green, saffron for the road lines; off-register second
+   ink, worn wood type, a brushed underline and a faint sunrise */
+@font-face{font-family:"Poster Hand";font-weight:700;font-display:swap;src:url(assets/fonts/caveat-700.woff2) format("woff2")}
+
+:root{
+  --news:#f5e9cf;--news-d:#ead9b5;--inkc:#3a1d3f;--lred:#e2502a;--hwy:#1f6f69;--asphalt:#2a1530;--line:#f0b43c;
+  --plum:#3a1d3f;--poppy:#e2502a;--saffron:#f0b43c;--teal:#1f6f69;
+  --card:#fbf3e0;--g1:#f1e3c4;--g2:#dfcaa3;--g3:#b79f7a;--g4:#6e5560;--g5:#4c3349;
+  --hand:"Poster Hand",Caveat,"Bradley Hand",cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ink-defs{position:absolute;width:0;height:0;overflow:hidden}
+:root{--ink-wobble:url(#inkWobble);--ink-rough:url(#inkRough)}
+/* Gecko renders feDisplacementMap sub-pixel, so the wobble needs a stronger scale to read the same */
+@supports (-moz-appearance:none){:root{--ink-wobble:url(#inkWobbleFx);--ink-rough:url(#inkRoughFx)}}
+
+/* off-register second ink: poppy under plum headlines, teal under section heads */
+#top h1{color:var(--plum);text-shadow:2.5px 2px 0 rgba(226,80,42,.7)}
+.poster h2{color:var(--plum);text-shadow:2px 1.5px 0 rgba(31,111,105,.45)}
+.poster .cockpit h2,.poster .band h2{color:var(--news);text-shadow:2.5px 2px 0 rgba(226,80,42,.9)}
+
+/* banner: the poster on bone stock, with a faint saffron sunrise behind the type */
+.banner.lp-d{background:repeating-conic-gradient(from -90deg at 50% 108%,rgba(240,180,60,.15) 0 3.6deg,transparent 3.6deg 7.2deg),radial-gradient(ellipse at 50% 100%,rgba(240,180,60,.28),transparent 62%),var(--news) var(--grain)}
+.lp-d .lp-top{color:var(--poppy)}
+.lp-d .lp-top span{color:var(--teal)}
+.lp-d .lp-wm{background:var(--worn),var(--plum);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(3px 2px 0 rgba(226,80,42,.85))}
+.lp-d .lp-sub{color:var(--teal)}
+.lp-d .lp-rule{border-color:var(--plum)}
+.lp-swash{display:block;width:min(320px,70%);height:auto;margin:2px auto 0}
+.lp-d p.tag{margin-top:6px;color:var(--plum)}
+
+/* nav: teal guide sign with a bone inner border */
+.poster .nav .wrap{border-color:var(--news)}
+.poster .nav a{color:var(--news)}
+
+/* labels: poppy wood-type blocks */
+.poster .eyebrow,.poster #before-after .eyebrow,.poster #geocode .eyebrow,.poster #notes .eyebrow,.poster .cs-head .eyebrow,.poster #map-section .passes .eyebrow{background:var(--poppy);color:var(--news)}
+.poster .band .eyebrow{background:var(--saffron);color:var(--plum)}
+
+/* cockpit band: plum road, saffron center line */
+.poster .cockpit .lede{color:#e3d3d6}
+.poster .cockpit .controls{border-top-color:var(--saffron)}
+.poster .controls button,.poster .lg-all,.poster .more{background:var(--poppy)}
+.poster .controls button:hover,.poster .lg-all:hover,.poster .more:hover{background:var(--plum);color:var(--saffron)}
+.poster .ck-key{color:var(--teal)}
+.poster .statline b,.poster .cockpit .statline b{color:var(--poppy)}
+
+/* tiles: four road signs, one per ink */
+.poster .tile:nth-child(1){--sc:var(--poppy)}
+.poster .tile:nth-child(2){--sc:var(--teal)}
+.poster .tile:nth-child(3){--sc:var(--saffron)}
+.poster .tile:nth-child(4){--sc:var(--plum)}
+.poster .tile,.poster .tile:nth-child(n){background:var(--sc);color:var(--news);box-shadow:inset 0 0 0 4px var(--sc),inset 0 0 0 6px var(--news)}
+.poster .tile b,.poster #miles .tile:first-child b{color:var(--news)}
+.poster .tile span{color:var(--news)}
+.poster .tile:nth-child(3),.poster .tile:nth-child(3) b,.poster .tile:nth-child(3) span{color:var(--plum)}
+.poster .tile:nth-child(3){box-shadow:inset 0 0 0 4px var(--sc),inset 0 0 0 6px var(--plum)}
+
+/* ticket stubs: teal crew bands, a poppy promoter band */
+.poster .pass-btn{border-color:var(--plum)}
+.poster .pass-band{background:var(--teal);color:var(--news);border-bottom-color:var(--news)}
+.poster .pass.honor .pass-band{background:var(--poppy)}
+
+/* cards and tabs */
+.poster .card.dark{background:var(--teal);color:var(--news)}
+.poster .card.dark h3{color:var(--saffron)}
+.poster .card h3{color:var(--poppy)}
+.poster .cs-tabs button[aria-selected=true]{background:var(--plum);color:var(--saffron)}
+.poster .cs-tabs button[aria-selected=true] i{background:var(--poppy);border-color:var(--poppy)}
+.poster .pipeline .n{background:var(--teal)}
+.poster .pipeline div:nth-child(even) .n{background:var(--plum)}
+.poster .pipeline div:last-child .n{background:var(--poppy)}
+.poster .bar{background:var(--teal)}
+.poster th{background:var(--plum);color:var(--news)}
+.poster .skills th{background:var(--teal)}
+.poster .band .eyebrow{background:var(--saffron)}
+.poster footer a{color:var(--saffron)}
+
+@media (max-width:760px){
+  .lp-swash{width:62%}
+}
+
+/* hand-inked finish: wobbly borders come from an SVG displacement filter (defined in the banner) applied to
+   border-only layers, so text is never distorted; rough-edged road bands; worn headlines; a third, uneven ink pass;
+   a hand-lettered subtitle; fold creases and edge wear on the poster */
+
+/* paper wear: fold creases and darker edges on the poster stock */
+.banner.lp-d{position:relative}
+.banner.lp-d::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent calc(50% - 1px),rgba(58,29,63,.08) calc(50% - 1px) 50%,rgba(255,255,255,.38) 50% calc(50% + 1px),transparent calc(50% + 1px)),
+    linear-gradient(transparent calc(50% - 1px),rgba(58,29,63,.07) calc(50% - 1px) 50%,rgba(255,255,255,.32) 50% calc(50% + 1px),transparent calc(50% + 1px)),
+    radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(120,70,40,.16) 100%)}
+.banner.lp-d .wrap{position:relative}
+
+/* uneven registration: a saffron pass under the poppy one, each a little off in its own direction */
+.lp-d .lp-wm{filter:drop-shadow(3px 2px 0 rgba(226,80,42,.85)) drop-shadow(-2px 2px 0 rgba(240,180,60,.75))}
+.lp-d .lp-rule{border-color:var(--plum);filter:var(--ink-wobble)}
+.lp-d .lp-poster{border:0;background:none;position:relative}
+.lp-d .lp-poster::before,.lp-d .lp-poster::after{content:"";position:absolute;left:0;right:0;height:13px;border-top:7px solid var(--plum);border-bottom:2px solid var(--plum);filter:var(--ink-wobble);pointer-events:none}
+.lp-d .lp-poster::before{top:0}
+.lp-d .lp-poster::after{bottom:0;border-top-width:2px;border-bottom-width:7px}
+
+/* hand-lettered subtitle under the wood type */
+.lp-d .lp-sub{font:700 clamp(30px,4.4vw,56px)/1 var(--hand);text-transform:none;letter-spacing:.01em;color:var(--teal);transform:rotate(-2deg)}
+
+/* worn wood type on page headlines */
+.poster #top h1,.poster h2{color:transparent;background:var(--worn),var(--plum);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(2.5px 2px 0 rgba(226,80,42,.6))}
+.poster h2{filter:drop-shadow(2px 1.5px 0 rgba(31,111,105,.5))}
+.poster .cockpit h2,.poster .band h2{background:var(--worn),var(--news);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(2.5px 2px 0 rgba(226,80,42,.9))}
+.poster .showcard h2{color:inherit;background:none;filter:none}
+
+/* labels: blocks set slightly crooked, like hand-fed sheets */
+.poster .eyebrow{transform:rotate(-1.5deg)}
+.poster .cs-head .eyebrow,.poster #geocode .eyebrow{transform:rotate(1deg)}
+
+/* hand-inked borders: the element drops its ruled border and a filtered layer draws it instead */
+.poster .nav .wrap{border-color:transparent;position:relative}
+.poster .nav .wrap::after{content:"";position:absolute;inset:0;border:2px solid var(--news);border-radius:9px;filter:var(--ink-wobble);pointer-events:none}
+.poster .tile{position:relative}
+.poster .tile,.poster .tile:nth-child(n){box-shadow:none}
+.poster .tile::after{content:"";position:absolute;inset:5px;border:2px solid var(--news);border-radius:8px;filter:var(--ink-wobble);pointer-events:none}
+.poster .tile:nth-child(3)::after{border-color:var(--plum)}
+.poster .pass-btn{border-color:transparent}
+.poster .pass-btn::after{content:"";position:absolute;inset:-2px;border:2px solid var(--plum);filter:var(--ink-wobble);pointer-events:none}
+.poster .pass-band{border-bottom:0;background-image:radial-gradient(circle,var(--news) 1.4px,transparent 1.8px);background-size:7px 4px;background-position:0 100%;background-repeat:repeat-x;padding-bottom:6px}
+.poster .cockpit .controls{position:relative;border-top-color:transparent}
+.poster .cockpit .controls::after{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:var(--saffron);filter:var(--ink-wobble);pointer-events:none}
+.poster .card:not(.dark),.poster .box{position:relative;border-top-color:transparent;border-bottom-color:transparent;background-image:none}
+.poster .card:not(.dark)::after,.poster .box::after{content:"";position:absolute;inset:0;border-top:6px solid var(--plum);border-bottom:2px solid var(--plum);filter:var(--ink-wobble);pointer-events:none}
+.poster details.fold>summary{border-top-color:transparent;position:relative}
+.poster details.fold>summary::after{content:"";position:absolute;left:0;right:0;top:-3px;border-top:3px solid var(--plum);filter:var(--ink-wobble);pointer-events:none}
+
+/* road bands with rough, hand-cut edges */
+.poster section::before{filter:var(--ink-rough);height:13px}
+.poster .cockpit::before{filter:var(--ink-wobble)}
+
+/* a touch of ink spread on the stub and sign numbers */
+.poster .tile b{text-shadow:0 0 1px currentColor}
+
+/* last word: the van view, show card and crew card keep the live page's look */
+:where(.van,.showcard,dialog.crewdlg) a{color:var(--brown);text-decoration-color:var(--red);text-decoration-thickness:2px}
+:where(.van,.showcard,dialog.crewdlg) h3{font-family:inherit;font-weight:800;letter-spacing:.02em}
+.showcard .sc-head h2{color:#fff;text-shadow:2px 2px 0 #26170f;background:none;filter:none;font-weight:400;letter-spacing:.005em}
+/* the van's first-show card shares the page's .card class: restate the van's own rules over the theme's card rules */
+.poster .van-pop .card{max-width:620px;background:#f4ecd8;color:#241a10;border:3px solid #241a10;padding:16px 22px;box-shadow:6px 6px 0 rgba(0,0,0,.5);outline:0;position:static}
+.poster .van-pop .card::before,.poster .van-pop .card::after{content:none}
+@media (max-width:760px){.poster .van-pop.first .card{padding:6px 12px 8px;border-width:2px;box-shadow:3px 3px 0 rgba(0,0,0,.5)}}
 </style>
 </head>
-<body>
+<body class="poster">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="banner">
+<header class="banner lp lp-d">
+  <svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="inkWobble" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="1" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="inkRough" x="-2%" y="-60%" width="104%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="inkWobbleFx" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="1" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="inkRoughFx" x="-2%" y="-60%" width="104%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
   <div class="wrap">
-    <img class="logo" src="assets/steal-your-face-white.png" alt="Black-and-white skull-and-lightning-bolt logo" width="92" height="93">
-    <p class="wm"><img class="wordmark" src="assets/IMG_1625.png" alt="Grateful Dead" width="2335" height="360"></p>
-    <p class="tag">Touring map 1965&ndash;1995 &middot; an unofficial fan data project</p>
+    <div class="lp-poster">
+      <p class="lp-top"><span aria-hidden="true">&#9733;</span> On the road <span aria-hidden="true">&#9733;</span> 1965 to 1995 <span aria-hidden="true">&#9733;</span></p>
+      <p class="lp-wm">Grateful Dead</p>
+      <div class="lp-row"><span class="lp-rule" aria-hidden="true"></span><p class="lp-sub">Touring map</p><span class="lp-rule" aria-hidden="true"></span></div>
+      <svg class="lp-swash" viewBox="0 0 320 22" width="320" height="22" aria-hidden="true" focusable="false">
+        <path d="M8 13 C62 5 118 17 172 10 S270 6 312 12" fill="none" stroke="#e2502a" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M40 18 C102 13 190 20 286 15" fill="none" stroke="#1f6f69" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <p class="tag">Every show &middot; every town &middot; an unofficial fan data project</p>
+    </div>
   </div>
 </header>
 <nav class="nav" aria-label="Sections"><div class="wrap">
@@ -1407,7 +1760,6 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
 
 <footer>
   <div class="wrap">
-    <img src="assets/steal-your-face-white.png" alt="" width="80" height="81">
     <div>
       <p><strong>Unofficial fan project.</strong> This page is not affiliated with, authorized by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder.</p>
       <details class="fold-inline foot-fold">
