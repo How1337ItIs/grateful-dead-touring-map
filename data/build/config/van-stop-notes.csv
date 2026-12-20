@@ -115,7 +115,7 @@ show_id,note,source,status
 1966-12-10_0,Night 2 of 3 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-12-11_0,Last of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-12-14_0,One night in Kentfield. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1966-12-17_0,One night in Ladera. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
+1966-12-17_0,Ladera teenagers saved the proceeds of earlier dances to book the Dead for their Christmas dance in the school's multipurpose room.,https://deadsources.blogspot.com/2017/02/december-17-1966-ladera-school-ladera-ca.html; https://inmenlo.com/2017/02/13/grateful-dead-in-ladera-yes-it-really-happened-50-years-ago/,ok
 1966-12-20_0,One night in San Francisco. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-12-21_0,One night in Santa Clara. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-12-23_0,First of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -170,7 +170,7 @@ show_id,note,source,status
 1967-04-14_0,First of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1967-04-15_0,Night 2 of 3 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1967-04-16_0,Last of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1967-04-26_0,"One show in San Francisco, a low-confidence TV spot (see its notes). Pigpen is on keyboards.","shows-clean.csv (city, venue_id); data/notes.csv N34; shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
+1967-04-26_0,KQED's Channel 9 handbill advertised Video Sutra II for April 26 at 8 p.m. It lists the Grateful Dead alongside Andy Warhol and Michael McClure.,data/notes.csv N34; https://results.concertpostergallery.com/lot/29842; https://entertainment.ha.com/itm/music-memorabilia/posters/grateful-dead-andy-warhol-1967-kqed-video-sutra-ii-cardboard-tv-appearance-poster/a/7306-26569.s; https://deadessays.blogspot.com/2018/06/1967-show-list.html,ok
 1967-04-28_0,About 380 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1967-04-29_0,About 310 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1967-04-30_0,One night in Venice. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -686,7 +686,7 @@ show_id,note,source,status
 1971-01-21_0,One night in Davis. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-01-22_0,About 400 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1971-01-24_0,One night in Seattle. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1971-02-18_0,First of 6 nights at this venue. Ned Lagin is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldb.com/musicians/206; gratefuldeadoftheday.com/guest/ned-lagin; spiritcats.com/nedbase.html)",ok
+1971-02-18_0,First of six nights. The Dead debuted 'Wharf Rat' in concert between two stretches of 'Dark Star'. Tape 120486 captures a rehearsal. Ned Lagin is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/february-18-1971; https://archive.org/download/gd1971-02-01.sbd.Studio.Rehearsal.120486.flac16/info.txt",ok
 1971-02-19_0,Mickey Hart was away from the band at this time (February 1971 to October 1974).,data/build/config/drummer-away.csv; https://www.dead.net/show/february-18-1971,ok
 1971-02-20_0,Night 3 of 6 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-02-21_0,Night 4 of 6 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -725,7 +725,7 @@ show_id,note,source,status
 1971-05-30_0,Last of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-06-21_0,"Played at the Château d'Hérouville, a recording-studio château northwest of Paris. The card shows its gates. Pigpen is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv; shows-clean.csv (venue_id); data/build/config/van-plates.csv (postcard),ok
 1971-07-02_0,"The Dead's last show at Fillmore West. Bill Graham closed the hall on July 4, 1971.",data/notes.csv N15; https://www.dead.net/show/july-2-1971,ok
-1971-07-31_0,"About 2,740 miles from the last listed show (estimate). Pigpen is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
+1971-07-31_0,The Dead gave 'Sugaree' its concert debut at the Yale Bowl. JerryBase places the earlier French run-through among the soundcheck songs on June 21.,https://www.dead.net/show/july-31-1971; https://jerrybase.com/events/19710621-02,ok
 1971-08-04_0,"About 2,630 miles from the last listed show (estimate). Pigpen is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1971-08-05_0,First of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-08-06_0,Last of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -735,7 +735,7 @@ show_id,note,source,status
 1971-08-23_0,First of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-08-24_0,Last of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-08-26_0,About 750 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
-1971-10-19_0,"Keith Godchaux joins on keyboards. First show with the band, Northrop Auditorium, Minneapolis, October 19, 1971.",src/van-engine.js CARD_TEXT; data/build/config/keyboardist-eras.csv,ok
+1971-10-19_0,"Keith Godchaux played his first show with the Dead at Northrop Auditorium in Minneapolis. 'Jack Straw', 'Mexicali Blues' and 'One More Saturday Night' all debuted that night.",data/build/config/keyboardist-eras.csv; https://www.dead.net/show/october-19-1971,ok
 1971-10-21_0,First of 2 nights at this venue. Keith Godchaux is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-10-22_0,Last of 2 nights at this venue. Keith Godchaux is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-10-23_0,First of 2 nights at this venue. Keith Godchaux is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2356,4 +2356,4 @@ show_id,note,source,status
 1995-07-05_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-07-06_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-07-08_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1995-07-09_0,The Grateful Dead's final concert with Jerry Garcia.,data/notes.csv N30; https://www.dead.net/show/july-9-1995,ok
+1995-07-09_0,"At Jerry Garcia's last Dead show, 'Black Muddy River' and 'Box of Rain' made up the encore. Fireworks followed to Jimi Hendrix's 'Star Spangled Banner'.",data/notes.csv N30; https://www.dead.net/show/july-9-1995; https://jerrygarcia.com/show/1995-07-09-soldier-field-chicago-il-usa/,ok
