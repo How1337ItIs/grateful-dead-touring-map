@@ -31,6 +31,12 @@ show_id,date,field,old_value,new_value,fix_id,reason
 1982-04-14_0,1982-04-14,city,Glen Falls,Glens Falls,F07,Typo in gdshowsdb source; the city is Glens Falls NY
 1984-04-17_0,1984-04-17,city,Niagra Falls,Niagara Falls,F08,Typo in gdshowsdb source
 1977-10-29_0,1977-10-29,city,Dekalb,DeKalb,F09,Capitalization of the proper name DeKalb IL
+1966-10-14_0,1966-10-14,venue,"Tressider Memorial Union (TMU) Deck, Stanford University","Tresidder Memorial Union (TMU) Deck, Stanford University",F10,Typo in gdshowsdb source; Stanford's student union is Tresidder Memorial Union
+1967-07-06_0,1967-07-06,venue,"Spreckles Temple of Music Bandshell, Golden Gate Park","Spreckels Temple of Music Bandshell, Golden Gate Park",F11,Typo in gdshowsdb source; named for Claus Spreckels (Spreckels Temple of Music)
+1967-07-13_0,1967-07-13,venue,P.N.E. Agradome,P.N.E. Agrodome,F12,Typo in gdshowsdb source; the Vancouver venue is the PNE Agrodome
+1984-04-17_0,1984-04-17,venue,Niagra Falls Convention Center,Niagara Falls Convention Center,F13,Typo in gdshowsdb source (matches city fix F08 on the same show)
+1993-03-24_0,1993-03-24,venue,"Dean E. Smith Center, Unversity of North Carolina","Dean E. Smith Center, University of North Carolina",F14,Typo in gdshowsdb source (missing i in University)
+1993-03-25_0,1993-03-25,venue,"Dean E. Smith Center, Unversity of North Carolina","Dean E. Smith Center, University of North Carolina",F14,Typo in gdshowsdb source (missing i in University)
 1966-06-12_0,1966-06-12,venue,Unknown,Private residence (LSD conference pre-party),O01,"User decision 2026-11-28 after evidence review (internal/incomplete-shows-evidence-review.md): replaces gdshowsdb venue ""Unknown"""
 1966-06-12_0,1966-06-12,city,,Marin County,O01,User decision 2026-11-28: county-level location; gdshowsdb city was blank
 1969-02-03_0,1969-02-03,(row),Unknown; Lincoln; NE,dropped,O02,"User decision 2026-11-28: dropped; no confirmed record of a show (gdshowsdb row has venue Unknown, no setlist; see decision 13)"
@@ -76,3 +82,8 @@ show_id,date,field,old_value,new_value,fix_id,reason
 1985-12-31_0,1985-12-31,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
 1986-02-11_0,1986-02-11,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
 1990-06-16_0,1990-06-16,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
+1976-07-12_0,1976-07-12,setlist block,Set 1 (inferred),Soundcheck,S08,Explicitly labeled as the pre-show soundcheck on dead.net (concert Set 1 opens with The Music Never Stopped) (gdshowsdb set UUID 090944c5-0902-4ef4-bf35-b284a73dd518; https://www.dead.net/show/july-12-1976)
+1978-04-10_0,1978-04-10,setlist block,Set 1 (inferred),Soundcheck,S08,"Official Deadcast documents Salt Lake City as the April 10, 1978 soundcheck prior to its 1995 concert debut (Set 1 opens with Promised Land) (gdshowsdb set UUID 1b4b7abd-7cbd-4356-87b1-302165129e95; https://www.dead.net/friend-devils-atlanta-478 | https://www.dead.net/show/april-10-1978)"
+1980-12-30_0,1980-12-30,setlist block,Set 1 (inferred),Soundcheck,S08,UC Santa Cruz Grateful Dead Archive Online item 23204 labels these four tracks snchk1-snchk4 from an empty-hall soundcheck (concert Set 1 opens with New Minglewood Blues) (gdshowsdb set UUID 6162ebba-7121-4cab-a4eb-963b515f0695; https://www.gdao.org/items/show/23204)
+1995-03-17_0,1995-03-17,setlist block,Set 1 (inferred),Soundcheck,S08,"Official dead.net feature documents Unbroken Chain rehearsed at the March 17 soundcheck two days before its March 19, 1995 live concert debut (gdshowsdb set UUID dccbec54-9e84-45d1-8996-f663da1f8555; https://www.dead.net/mars-hotel-50-unbroken-chain | https://www.dead.net/show/march-19-1995)"
+1995-07-02_0,1995-07-02,setlist block,Set 1 (inferred),Soundcheck,S08,UC Santa Cruz GDAO item 195169 labels this opening block as the pre-show soundcheck; GDAO 231393 and dead.net begin concert Set 1 with Here Comes Sunshine (gdshowsdb set UUID 85055044-32ee-4fce-8b87-b17106dfda90; https://www.gdao.org/items/show/195169 | https://www.gdao.org/items/show/231393 | https://www.dead.net/show/july-2-1995)
