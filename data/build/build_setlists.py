@@ -8,7 +8,7 @@ Recordings are chosen from the cached archive.org GratefulDead metadata
 stored; no audio is downloaded, embedded or hosted.
 
 Reads : gdshowsdb clone (--cache), data/shows-clean.csv, config/song-name-map.csv,
-        data/archive-org-gd-items-raw.csv
+        config/soundchecks.csv, data/archive-org-gd-items-raw.csv
 Writes: data/setlist-entries.csv, data/songs.csv, data/recordings.csv,
         data/setlist-summary.json, docs/assets/setlists.json,
         and the S-rows of data/cleaning-log.csv (idempotent: S-rows are replaced)
@@ -138,13 +138,19 @@ def main():
             key = (r.show_id, r.gdshowsdb_set_uuid)
             if key in sc_map:
                 raise SystemExit(f"soundchecks.csv: duplicate entry for {key}")
-            if r.label != "Soundcheck":
-                raise SystemExit(f"soundchecks.csv: unexpected label {r.label!r} for {key}")
+            if r.rule_id != "S08" or r.label != "Soundcheck" or not r.source_urls.strip() or not r.reason.strip():
+                raise SystemExit(f"soundchecks.csv: expected a sourced S08 Soundcheck for {key}")
             sc_map[key] = r
-        raw_keys = {(sid, suuid) for sid, blocks in raw.items() for suuid, s in blocks if s}
-        missing_sc = sorted(set(sc_map) - raw_keys)
-        if missing_sc:
-            raise SystemExit(f"soundchecks.csv: (show_id, gdshowsdb_set_uuid) not found in non-empty gdshowsdb blocks: {missing_sc}")
+        # Only the first nonempty block of a listed show with music after it is eligible.
+        # A standalone public soundcheck such as Watkins Glen is a separate event.
+        eligible = set()
+        for sid in shows.show_id:
+            ids = [suuid for suuid, songs in raw.get(sid, []) if songs]
+            if len(ids) > 1 and ids[0] and ids.count(ids[0]) == 1:
+                eligible.add((sid, ids[0]))
+        invalid = sorted(set(sc_map) - eligible)
+        if invalid:
+            raise SystemExit(f"soundchecks.csv: not a unique opening block before a performance: {invalid}")
 
     entries, log_rules, log_segue, log_soundcheck = [], OrderedDict(), [], []
     variants = [""]
