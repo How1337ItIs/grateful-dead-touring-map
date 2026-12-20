@@ -8,7 +8,8 @@ Recordings are chosen from the cached archive.org GratefulDead metadata
 stored; no audio is downloaded, embedded or hosted.
 
 Reads : gdshowsdb clone (--cache), data/shows-clean.csv, config/song-name-map.csv,
-        config/soundchecks.csv, data/archive-org-gd-items-raw.csv
+        config/soundchecks.csv, config/recording-exclusions.csv,
+        data/archive-org-gd-items-raw.csv
 Writes: data/setlist-entries.csv, data/songs.csv, data/recordings.csv,
         data/setlist-summary.json, docs/assets/setlists.json,
         and the S-rows of data/cleaning-log.csv (idempotent: S-rows are replaced)
@@ -91,8 +92,21 @@ def is_show_recording(ident):
     return not (toks & NOT_A_SHOW) and not re.search(r"\d{2,4}-00(-|\b)", low)
 
 
-def pick_recordings(ia):
-    ia = ia[ia["identifier"].map(is_show_recording)].copy()
+def recording_mask(ia):
+    """Exclude documented mismatches by item ID. Other tapes on the same date remain eligible."""
+    rules = pd.read_csv(os.path.join(CFG, "recording-exclusions.csv"), dtype=str, keep_default_na=False)
+    if rules.identifier.duplicated().any():
+        raise SystemExit("recording-exclusions.csv: duplicate identifier")
+    for r in rules.itertuples():
+        if not r.identifier.strip() or not r.reason.strip() or not r.source_url.startswith("https://"):
+            raise SystemExit(f"recording-exclusions.csv: incomplete evidence for {r.identifier!r}")
+    return ia.identifier.map(is_show_recording) & ~ia.identifier.isin(rules.identifier)
+
+
+def pick_recordings(ia, eligible=None):
+    if eligible is None:
+        eligible = recording_mask(ia)
+    ia = ia[eligible].copy()
     d = ia["d"].where(ia["d"].astype(str).str.fullmatch(r"\d{4}-\d{2}-\d{2}"))
     fallback = ia["identifier"].str.extract(r"(\d{4})-?(\d{2})-?(\d{2})").apply(
         lambda r: "-".join(r) if r.notna().all() else None, axis=1)
@@ -208,8 +222,8 @@ def main():
     songs.to_csv(os.path.join(DATA, "songs.csv"), index=False, encoding="utf-8")
 
     ia = pd.read_csv(os.path.join(DATA, "archive-org-gd-items-raw.csv"), dtype=str, keep_default_na=False)
-    ia_all = ia
-    rec = pick_recordings(ia)
+    eligible = recording_mask(ia)
+    rec = pick_recordings(ia, eligible)
     rec.to_csv(os.path.join(DATA, "recordings.csv"), index=False, encoding="utf-8")
 
     # compact JSON loaded lazily by the page
@@ -267,7 +281,7 @@ def main():
         distinct_songs=int(kc.get("song", 0)), distinct_entries_all_kinds=int(len(concert_songs)),
         kinds={k: int(v) for k, v in kc.items()},
         dates=int(shows.date.nunique()), dates_with_recording=dates_with_rec,
-        shows_on_dates_with_recording=shows_with_rec, items_excluded_not_a_show=int((~ia_all.identifier.map(is_show_recording)).sum()),
+        shows_on_dates_with_recording=shows_with_rec, items_excluded_not_a_show=int((~eligible).sum()),
         recordings_by_type={k: int(v) for k, v in rec[rec.date.isin(in_data)].source_type.value_counts().items()},
         short_setlists_le4=int(concert.groupby("show_id").size().le(4).sum()),
         segue_flags_cleared=len(log_segue), variants=variants[1:])

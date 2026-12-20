@@ -1449,7 +1449,7 @@ footer a{color:#fff}
       <h3>Locations, eras and the Wall of Sound</h3>
       <p>Each dot is a venue, placed at its own point where open data could find it ({{vl_pct}}% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. The legend also has a <strong>Wall of Sound era</strong> toggle for the {{wos_n}} shows from {{wos_start}} (Cow Palace) through {{wos_end}} (Winterland), at {{wos_venues}} venues, per the dead.net show pages for <a href="https://www.dead.net/show/march-23-1974">March 23</a> and <a href="https://www.dead.net/show/october-20-1974">October 20</a> and <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">Wikipedia</a>. The band toured with the Wall of Sound in this window. Its size and layout changed from show to show, and a smaller setup is documented at Seattle (1974-05-21). A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
       <h3>Setlists and recordings</h3>
-      <p>Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
+      <p>Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to at most one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording link say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
       <h3>Show cards and posters</h3>
       <p>Choose View show details in a venue popup, or a date in the table, to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one ({{img_rec}} shows). {{img_poster}} cards link out to a poster page at its source, with a small thumbnail that your browser loads straight from that site ({{img_thumbs}} have one; the site can see that request, and nothing is copied or hosted here, so it is link only). {{img_hosted}} cards show an image hosted here, resized and labeled by type (a poster, ticket image, ad, program, concert photo or newspaper clipping). {{img_licensed}} of them are under a Creative Commons license, the public-domain statement of the UC Santa Cruz library or, for the one clipping, a public-domain mark declared by its uploader; the other {{img_unlicensed}} are tickets, ads and programs from fan archives that state no license, shown as previews under this site's non-commercial, credit-and-link policy. Each card credits its source with a button to the original, and every image belongs to its owner. {{img_sublinks}} more cards link out to a ticket, ad or program page, labeled by type. {{vp_n}} cards that have no poster page or image of their own show a labeled venue photo instead, counted separately from the images above: {{vp_hosted}} show a photo of the venue hosted here ({{vp_images}} photos, each credited, with a link to the original and a note when the photo was taken long after the show or shows a rebuilt or changed building) and {{vp_link}} show only a link to a venue photo at its source, with no image copied; together they cover {{vp_venues}} venues. A venue photo is never a poster, and its caption says so. Every other card has a drawn placeholder poster, labeled as such and released under CC0. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
       <h3>Landmarks and notes</h3>
@@ -1562,10 +1562,10 @@ footer a{color:#fff}
         <p class="small muted" style="margin-bottom:0">Venue locations &copy; OpenStreetMap contributors, available under the <a href="https://www.openstreetmap.org/copyright">ODbL</a>.</p>
       </details>
       <details class="box fold"><summary><h3>Validation against a source</h3></summary>
-        <p>The show list was cross-checked, by date, against the Internet Archive&rsquo;s Grateful Dead collection (metadata only; no audio is copied or hosted here, and the page links to a recording per date).</p>
+        <p>The show list was cross-checked, by date, against the Internet Archive&rsquo;s Grateful Dead collection (metadata only; no audio is copied or hosted here, and the page links to at most one recording per date).</p>
         <ul>
-          <li>{{ia_have}} of {{dates}} dates ({{ia_pct}}%) have at least one recording.</li>
-          <li>{{ia_missing}} dates have none, mostly 1966&ndash;1968, so they cannot be checked this way.</li>
+          <li>{{ia_have}} of {{dates}} dates ({{ia_pct}}%) match at least one item by date. Some are studio sessions, broadcasts or undated material. The <a href="{{repo_url}}/blob/main/data/build/config/recording-exclusions.csv">item review</a> identifies seven exclusions from the recording links.</li>
+          <li>{{ia_missing}} dates have no matching item, mostly 1966&ndash;1968, so they cannot be checked this way.</li>
           <li>{{ia_only}} archive dates are not in gdshowsdb (placeholders, studio sessions, &ldquo;various&rdquo;); none were added. <a href="{{repo_url}}/blob/main/data/archive-org-dates-not-in-gdshowsdb.csv">List</a>.</li>
         </ul>
       </details>
@@ -1996,7 +1996,7 @@ const D = __DATA__;
   }
   function availText(f){
     var q = ["soundboard", "matrix", "audience", "type not stated"][(f >> 2) & 3];
-    return f & 1 ? (f & 2 ? "Setlist and recording (" + q + ")" : "Setlist, no recording") : (f & 2 ? "Recording, no setlist (" + q + ")" : "No setlist or recording");
+    return f & 1 ? (f & 2 ? "Setlist and recording (" + q + ")" : "Setlist, no recording link") : (f & 2 ? "Recording, no setlist (" + q + ")" : "No setlist or recording link");
   }
   function searchUrl(d){ return "https://archive.org/search?query=" + encodeURIComponent("collection:GratefulDead AND date:" + d) + "&sort=-downloads"; }
   function setlistHtml(s){
@@ -2024,9 +2024,9 @@ const D = __DATA__;
       h += '<p class="rec"><a href="https://archive.org/details/' + encodeURIComponent(r[0]) + '" target="_blank" rel="noopener">Recording on Archive.org</a> (' + TYPES[r[1]] + '). ' +
            '<a href="' + searchUrl(s[0]) + '" target="_blank" rel="noopener">More recordings on Archive.org</a>' + (r[2] > 1 ? " (" + r[2] + " items)" : "") + '.</p>';
     } else {
-      h += '<p>No recording for this date in the Archive.org Grateful Dead collection. <a href="' + searchUrl(s[0]) + '" target="_blank" rel="noopener">Search Archive.org</a>.</p>';
+      h += '<p>No recording linked for this date. <a href="' + searchUrl(s[0]) + '" target="_blank" rel="noopener">Search Archive.org</a>.</p>';
     }
-    if (dayCount[s[0]] > 1) h += '<p class="muted">Two shows on this date; a recording may cover only one.</p>';
+    if (r && dayCount[s[0]] > 1) h += '<p class="muted">Two shows on this date; a recording may cover only one.</p>';
     return h;
   }
   function relayout(popup){

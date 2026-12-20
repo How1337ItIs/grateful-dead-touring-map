@@ -17,11 +17,11 @@
     "unidentified": 1
   },
   "dates": 2298,
-  "dates_with_recording": 1938,
-  "shows_on_dates_with_recording": 1965,
-  "items_excluded_not_a_show": 70,
+  "dates_with_recording": 1934,
+  "shows_on_dates_with_recording": 1960,
+  "items_excluded_not_a_show": 77,
   "recordings_by_type": {
-    "sbd": 1737,
+    "sbd": 1733,
     "aud": 186,
     "matrix": 13,
     "unknown": 2
